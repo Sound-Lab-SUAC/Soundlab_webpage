@@ -147,9 +147,9 @@
       const midY = cssHeight / 2;
 
       const waves = [
-        { amp: 16, freq: 0.017, speed: 1.0, color: 'rgba(255, 90, 38, 0.9)', width: 2.2 },
-        { amp: 12, freq: 0.025, speed: -1.35, color: 'rgba(34, 211, 238, 0.78)', width: 1.8 },
-        { amp: 9, freq: 0.036, speed: 0.65, color: 'rgba(243, 244, 246, 0.32)', width: 1.2 },
+        { amp: 16, freq: 0.017, speed: 1.0, color: 'rgba(29, 99, 237, 0.92)', width: 2.2 },
+        { amp: 12, freq: 0.025, speed: -1.35, color: 'rgba(14, 165, 233, 0.85)', width: 1.8 },
+        { amp: 9, freq: 0.036, speed: 0.65, color: 'rgba(147, 197, 253, 0.8)', width: 1.2 },
       ];
 
       waves.forEach((wave, idx) => {
