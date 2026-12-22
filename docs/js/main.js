@@ -421,34 +421,92 @@
   const FALLBACK_TRACKS = [
     {
       id: '0',
-      catalogId: 'SL-005',
-      title: 'Resonance — Compilation Vol.05',
-      genreCategory: 'vocaloid',
-      tags: ['VOCALOID', 'Pops'],
-      description: 'VOCALOIDとポップスを中心に、楽曲制作からイラスト・MV制作まで学生メンバーが手掛けた作品イメージ。',
-      cover: 'assets/work-01.png',
+      catalogId: 'SL-001',
+      title: 'Insomniar',
+      genreCategory: '',
+      tags: ['SOUND', 'VISUAL', 'MOTION'],
+      description: '作曲：かさ ／ イラスト：かさ ／ MV：そら',
+      cover: '',
+      c: '#a78bfa',
+      c2: '#60a5fa',
       youtubeId: '',
       youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
     },
     {
       id: '1',
-      catalogId: 'SL-004',
-      title: 'Neon Horizon EP',
-      genreCategory: 'rock',
-      tags: ['Rock', 'Synth'],
-      description: '疾走感のあるアルペジオとロックなエネルギーが交差するサウンドイメージ。MV演出まで学生が一貫制作。',
-      cover: 'assets/work-02.png',
+      catalogId: 'SL-002',
+      title: 'Pixel highway',
+      genreCategory: '',
+      tags: ['SOUND', 'VISUAL', 'MOTION'],
+      description: '作曲：Bloomlover ／ イラスト：Bloomlover ／ MV：岩井珠希',
+      cover: '',
+      c: '#c4b5fd',
+      c2: '#f0abfc',
       youtubeId: '',
       youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
     },
     {
       id: '2',
       catalogId: 'SL-003',
-      title: 'After Hours — Lo-Fi Sessions',
-      genreCategory: 'pops',
-      tags: ['Pops', 'NFC Goods'],
-      description: 'NFCキーホルダーなど楽曲グッズとして手元に置いて聴きたくなる、あたたかなコード感のポップス。',
-      cover: 'assets/work-03.png',
+      title: '鼈甲飴',
+      genreCategory: '',
+      tags: ['SOUND', 'VISUAL', 'MOTION'],
+      description: '作曲：BÅU ／ イラスト：ぱーこ ／ MV：岩井珠希',
+      cover: '',
+      c: '#7fb7d6',
+      c2: '#f5b942',
+      youtubeId: '',
+      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
+    },
+    {
+      id: '3',
+      catalogId: 'SL-004',
+      title: 'Fool for you!',
+      genreCategory: '',
+      tags: ['SOUND', 'VISUAL', 'MOTION'],
+      description: '作曲：pωq ／ イラスト：pωq ／ MV：るり',
+      cover: '',
+      c: '#ff4d6d',
+      c2: '#ffa3b5',
+      youtubeId: '',
+      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
+    },
+    {
+      id: '4',
+      catalogId: 'SL-005',
+      title: '綴じ穴ズ：オン：ザ：ボディ',
+      genreCategory: '',
+      tags: ['SOUND', 'VISUAL', 'MOTION'],
+      description: '作曲：マサムネ ／ イラスト：やるきげんき ／ MV：おひたし',
+      cover: '',
+      c: '#ff8a3d',
+      c2: '#f7e163',
+      youtubeId: '',
+      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
+    },
+    {
+      id: '5',
+      catalogId: 'SL-006',
+      title: 'Coffee cup',
+      genreCategory: '',
+      tags: ['SOUND', 'VISUAL', 'MOTION'],
+      description: '作曲：かにさん ／ イラスト：唾涙 ／ MV：そら',
+      cover: '',
+      c: '#5eead4',
+      c2: '#ff7eb6',
+      youtubeId: '',
+      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
+    },
+    {
+      id: '6',
+      catalogId: 'SL-007',
+      title: '降りなさいシンジくん',
+      genreCategory: '',
+      tags: ['SOUND', 'VISUAL', 'MOTION'],
+      description: '作曲：草の根 ／ イラスト：おひたし ／ MV：おひたし',
+      cover: '',
+      c: '#7f95c9',
+      c2: '#b9c4e6',
       youtubeId: '',
       youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
     },
@@ -492,17 +550,31 @@
         const thumbLink = document.createElement('a');
         thumbLink.className = 'yt-thumb-link';
         thumbLink.href = `works.html?track=${encodeURIComponent(String(track.id))}`;
-        const img = document.createElement('img');
-        img.className = 'work-cover';
-        img.src = track.cover || 'assets/work-01.png';
-        img.alt = `${track.title} サムネイル`;
-        img.width = 600;
-        img.height = 338;
+        if (track.cover) {
+          const img = document.createElement('img');
+          img.className = 'work-cover';
+          img.src = track.cover;
+          img.alt = `${track.title} サムネイル`;
+          img.width = 600;
+          img.height = 338;
+          thumbLink.appendChild(img);
+        } else {
+          const art = document.createElement('div');
+          art.className = 'track-gradient-art';
+          const c1 = track.c || '#1d63ed';
+          const c2 = track.c2 || '#0ea5e9';
+          art.style.background = `linear-gradient(135deg, ${c1} 0%, ${c2} 100%)`;
+          const artTitle = document.createElement('span');
+          artTitle.className = 'track-gradient-title';
+          artTitle.textContent = track.title || '';
+          art.appendChild(artTitle);
+          thumbLink.appendChild(art);
+        }
         const badge = document.createElement('span');
         badge.className = 'yt-thumb-play';
         badge.setAttribute('aria-hidden', 'true');
         badge.textContent = '▶ YouTube';
-        thumbLink.append(img, badge);
+        thumbLink.appendChild(badge);
         media.appendChild(thumbLink);
       }
 

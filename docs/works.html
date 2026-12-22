@@ -9,13 +9,13 @@
   <link rel="canonical" href="https://sound-lab-suac.github.io/Soundlab_webpage/works.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sound Lab." />
-  <meta property="og:title" content="制作楽曲・MV一覧 | Sound Lab." />
+  <meta property="og:title" content="全ての作品 | Sound Lab." />
   <meta property="og:description"
     content="SOUND・VISUAL・MOTION の3部門が手掛ける Sound Lab. の楽曲・MV作品を YouTube 埋め込みでまとめてチェックできます。" />
   <meta property="og:url" content="https://sound-lab-suac.github.io/Soundlab_webpage/works.html" />
   <meta property="og:image" content="https://sound-lab-suac.github.io/Soundlab_webpage/assets/soundlab-logo.png" />
   <link rel="icon" type="image/png" href="assets/soundlab-logo.png" />
-  <title>制作楽曲・MV一覧 | Sound Lab.</title>
+  <title>全ての作品 | Sound Lab.</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,13 +45,13 @@
           <li><a class="nav-link" href="index.html#home">Home</a></li>
           <li><a class="nav-link" href="index.html#events">Events</a></li>
           <li><a class="nav-link" href="index.html#about">About</a></li>
-          <li><a class="nav-link is-active" href="works.html" aria-current="page">Works</a></li>
           <li><a class="nav-link" href="index.html#faq">FAQ</a></li>
+          <li><a class="nav-link" href="index.html#contact">見学・入部</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-primary btn-sm header-cta" href="index.html#contact">見学・入部</a>
+        <a class="btn btn-primary btn-sm header-cta" href="index.html#works">Works</a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false"
           aria-controls="mobile-drawer">
           <span class="menu-toggle-bar" aria-hidden="true"></span>
@@ -80,17 +80,16 @@
         <li><a class="mobile-nav-link" href="index.html#home"><span>01</span>Home</a></li>
         <li><a class="mobile-nav-link" href="index.html#events"><span>02</span>Events</a></li>
         <li><a class="mobile-nav-link" href="index.html#about"><span>03</span>About</a></li>
-        <li><a class="mobile-nav-link" href="works.html" aria-current="page"><span>04</span>Works</a></li>
-        <li><a class="mobile-nav-link" href="index.html#faq"><span>05</span>FAQ</a></li>
+        <li><a class="mobile-nav-link" href="index.html#faq"><span>04</span>FAQ</a></li>
+        <li><a class="mobile-nav-link" href="index.html#contact"><span>05</span>見学・入部</a></li>
       </ul>
       <div class="mobile-drawer-footer">
-        <a class="btn btn-primary btn-block" href="index.html#contact">見学・体験を申し込む</a>
+        <a class="btn btn-primary btn-block" href="index.html#works">Works</a>
       </div>
     </nav>
   </div>
 
   <main id="works-main">
-    <!-- Page Hero & YouTube Embed Stage -->
     <section class="page-hero" aria-labelledby="works-page-title">
       <div class="hero-glow hero-glow--orange" aria-hidden="true"></div>
       <div class="hero-glow hero-glow--cyan" aria-hidden="true"></div>
@@ -99,10 +98,10 @@
         <a class="back-link" href="index.html#works">← トップページへ戻る</a>
         <div class="page-hero-head">
           <div>
-            <p class="section-eyebrow">WORKS // YOUTUBE SHOWCASE</p>
-            <h1 class="section-title page-hero-title" id="works-page-title">制作楽曲・MV一覧</h1>
+            <p class="section-eyebrow">WORKS // ALL TRACKS</p>
+            <h1 class="section-title page-hero-title" id="works-page-title">全ての作品</h1>
             <p class="section-lead">
-              Sound Lab. では <strong>SOUND（作曲）・VISUAL（イラスト）・MOTION（動画）</strong> の3部門で作品を生み出しています。各作品は YouTube 埋め込みでそのまま視聴できます。
+              左のリストから楽曲を選ぶと、右側のプレイヤーで再生できます。動画の下に作曲・イラスト・MVの担当クレジットを表示します。
             </p>
           </div>
           <p class="works-note">
@@ -111,30 +110,55 @@
               <circle cx="10" cy="10" r="8" />
               <path d="M10 9v4M10 6.5h.01" />
             </svg>
-            data/tracks.json で YouTube 動画IDを管理
+            data/tracks.json で管理
           </p>
         </div>
 
-        <!-- Featured YouTube Embed Stage -->
-        <div class="yt-stage" id="yt-stage" aria-label="YouTube 再生ステージ">
-          <div class="yt-embed-wrap" id="yt-embed-wrap"></div>
-
-          <div class="yt-info-col">
-            <div class="yt-top-meta">
-              <span class="yt-cat" id="yt-cat">SL-005</span>
-              <div class="work-tags" id="yt-tags"></div>
+        <!-- 2-Column Workspace: Left Sidebar Tracklist + Right YouTube Stage -->
+        <div class="works-workspace">
+          <!-- Left Sidebar -->
+          <aside class="works-sidebar" aria-label="楽曲リスト">
+            <div class="sidebar-head">
+              <div>
+                <p class="section-eyebrow">TRACKLIST</p>
+                <h2 class="sidebar-title">楽曲リスト</h2>
+              </div>
+              <span class="sidebar-count" id="track-count">全7曲</span>
             </div>
 
-            <h2 class="yt-title" id="yt-title">Resonance — Compilation Vol.05</h2>
-            <p class="yt-desc" id="yt-desc"></p>
+            <div class="sidebar-filters" role="group" aria-label="ジャンルフィルター">
+              <button class="filter-btn is-active" type="button" data-genre="all" aria-pressed="true">すべて</button>
+              <button class="filter-btn" type="button" data-genre="vocaloid" aria-pressed="false">VOCALOID</button>
+              <button class="filter-btn" type="button" data-genre="rock" aria-pressed="false">Rock</button>
+              <button class="filter-btn" type="button" data-genre="pops" aria-pressed="false">Pops</button>
+            </div>
 
-            <div class="yt-credits" id="yt-credits" aria-label="担当部門クレジット"></div>
+            <div class="sidebar-list" id="tracklist-grid" aria-live="polite"></div>
+            <p class="events-empty sidebar-empty" id="tracklist-empty" hidden>該当する作品は現在ありません。</p>
+          </aside>
 
-            <div class="yt-actions">
-              <div class="yt-nav-row" role="group" aria-label="作品切り替え">
-                <button class="btn btn-secondary btn-sm" id="btn-prev" type="button">← 前の作品</button>
-                <button class="btn btn-secondary btn-sm" id="btn-next" type="button">次の作品 →</button>
+          <!-- Right Main Stage -->
+          <div class="works-main-stage" id="yt-stage" aria-label="YouTube 再生と楽曲情報">
+            <div class="yt-embed-wrap" id="yt-embed-wrap"></div>
+
+            <div class="yt-details-panel">
+              <div class="yt-details-top">
+                <div class="yt-top-meta">
+                  <span class="yt-cat" id="yt-cat">SL-001</span>
+                  <div class="work-tags" id="yt-tags"></div>
+                </div>
+                <div class="yt-nav-row" role="group" aria-label="作品切り替え">
+                  <button class="btn btn-secondary btn-sm" id="btn-prev" type="button">← 前の曲</button>
+                  <button class="btn btn-secondary btn-sm" id="btn-next" type="button">次の曲 →</button>
+                </div>
               </div>
+
+              <h2 class="yt-title" id="yt-title">Insomniar</h2>
+
+              <div class="yt-credits-grid" id="yt-credits" aria-label="制作クレジット"></div>
+
+              <p class="yt-desc" id="yt-desc"></p>
+
               <div class="yt-ext-links">
                 <a class="btn btn-primary btn-sm" id="yt-watch-link" href="https://www.youtube.com/@SoundLabSUAC"
                   target="_blank" rel="noopener noreferrer">YouTubeで見る ↗</a>
@@ -144,28 +168,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Tracklist -->
-    <section class="section section--events" id="tracklist" aria-labelledby="tracklist-title">
-      <div class="container">
-        <div class="section-head section-head--split">
-          <div>
-            <p class="section-eyebrow">ARCHIVE</p>
-            <h2 class="section-title" id="tracklist-title">作品一覧</h2>
-            <p class="section-lead">カードを選ぶと上の YouTube 埋め込みステージが切り替わります。</p>
-          </div>
-          <div class="filter-bar" role="group" aria-label="ジャンルフィルター">
-            <button class="filter-btn is-active" type="button" data-genre="all" aria-pressed="true">すべて</button>
-            <button class="filter-btn" type="button" data-genre="vocaloid" aria-pressed="false">VOCALOID</button>
-            <button class="filter-btn" type="button" data-genre="rock" aria-pressed="false">Rock</button>
-            <button class="filter-btn" type="button" data-genre="pops" aria-pressed="false">Pops</button>
-          </div>
-        </div>
-
-        <div class="tracklist-grid" id="tracklist-grid" aria-live="polite"></div>
-        <p class="events-empty" id="tracklist-empty" hidden>該当する作品は現在ありません。</p>
 
         <div class="works-channels" aria-label="公開楽曲チャンネル">
           <p class="works-channels-label">最新の制作楽曲・MVは公式チャンネルでも公開しています！</p>

@@ -1,16 +1,18 @@
 [
   {
     "id": "0",
-    "catalogId": "SL-005",
-    "title": "Resonance — Compilation Vol.05",
-    "genreCategory": "vocaloid",
-    "tags": ["VOCALOID", "Pops"],
-    "description": "VOCALOIDとポップスを中心に、楽曲制作からイラスト・MV制作まで学生メンバーが手掛けた作品イメージ。透明感のあるメロディと都会的なサウンドです。",
-    "cover": "assets/work-01.png",
+    "catalogId": "SL-001",
+    "title": "Insomniar",
+    "genreCategory": "",
+    "tags": ["SOUND", "VISUAL", "MOTION"],
+    "description": "作曲：かさ ／ イラスト：かさ ／ MV：そら",
+    "cover": "",
+    "c": "#a78bfa",
+    "c2": "#60a5fa",
     "credits": {
-      "sound": "SOUND部門（作曲・調声・Mix）",
-      "visual": "VISUAL部門（ジャケット・ロゴ）",
-      "motion": "MOTION部門（リリックMV）"
+      "sound": "かさ",
+      "visual": "かさ",
+      "motion": "そら"
     },
     "youtubeId": "",
     "youtubeUrl": "https://www.youtube.com/@SoundLabSUAC",
@@ -18,16 +20,18 @@
   },
   {
     "id": "1",
-    "catalogId": "SL-004",
-    "title": "Neon Horizon EP",
-    "genreCategory": "rock",
-    "tags": ["Rock", "Synth"],
-    "description": "疾走感のあるアルペジオとロックなエネルギーが交差するサウンドイメージ。MVの映像演出やモーショングラフィックスまで学生が一貫して制作しています。",
-    "cover": "assets/work-02.png",
+    "catalogId": "SL-002",
+    "title": "Pixel highway",
+    "genreCategory": "",
+    "tags": ["SOUND", "VISUAL", "MOTION"],
+    "description": "作曲：Bloomlover ／ イラスト：Bloomlover ／ MV：岩井珠希",
+    "cover": "",
+    "c": "#c4b5fd",
+    "c2": "#f0abfc",
     "credits": {
-      "sound": "SOUND部門（バンド・シンセ編曲）",
-      "visual": "VISUAL部門（アートワーク・背景）",
-      "motion": "MOTION部門（映像編集・演出）"
+      "sound": "Bloomlover",
+      "visual": "Bloomlover",
+      "motion": "岩井珠希"
     },
     "youtubeId": "",
     "youtubeUrl": "https://www.youtube.com/@SoundLabSUAC",
@@ -36,15 +40,93 @@
   {
     "id": "2",
     "catalogId": "SL-003",
-    "title": "After Hours — Lo-Fi Sessions",
-    "genreCategory": "pops",
-    "tags": ["Pops", "NFC Goods"],
-    "description": "NFCキーホルダーなど楽曲グッズとして手元に置いて聴きたくなる、あたたかなコード感とメロウなポップスサウンドのイメージです。",
-    "cover": "assets/work-03.png",
+    "title": "鼈甲飴",
+    "genreCategory": "",
+    "tags": ["SOUND", "VISUAL", "MOTION"],
+    "description": "作曲：BÅU ／ イラスト：ぱーこ ／ MV：岩井珠希",
+    "cover": "",
+    "c": "#7fb7d6",
+    "c2": "#f5b942",
     "credits": {
-      "sound": "SOUND部門（トラックメイク・音響）",
-      "visual": "VISUAL部門（NFCグッズ・グラフィック）",
-      "motion": "MOTION部門（ティザー動画）"
+      "sound": "BÅU",
+      "visual": "ぱーこ",
+      "motion": "岩井珠希"
+    },
+    "youtubeId": "",
+    "youtubeUrl": "https://www.youtube.com/@SoundLabSUAC",
+    "niconicoUrl": "https://www.nicovideo.jp/user/146138713"
+  },
+  {
+    "id": "3",
+    "catalogId": "SL-004",
+    "title": "Fool for you!",
+    "genreCategory": "",
+    "tags": ["SOUND", "VISUAL", "MOTION"],
+    "description": "作曲：pωq ／ イラスト：pωq ／ MV：るり",
+    "cover": "",
+    "c": "#ff4d6d",
+    "c2": "#ffa3b5",
+    "credits": {
+      "sound": "pωq",
+      "visual": "pωq",
+      "motion": "るり"
+    },
+    "youtubeId": "",
+    "youtubeUrl": "https://www.youtube.com/@SoundLabSUAC",
+    "niconicoUrl": "https://www.nicovideo.jp/user/146138713"
+  },
+  {
+    "id": "4",
+    "catalogId": "SL-005",
+    "title": "綴じ穴ズ：オン：ザ：ボディ",
+    "genreCategory": "",
+    "tags": ["SOUND", "VISUAL", "MOTION"],
+    "description": "作曲：マサムネ ／ イラスト：やるきげんき ／ MV：おひたし",
+    "cover": "",
+    "c": "#ff8a3d",
+    "c2": "#f7e163",
+    "credits": {
+      "sound": "マサムネ",
+      "visual": "やるきげんき",
+      "motion": "おひたし"
+    },
+    "youtubeId": "",
+    "youtubeUrl": "https://www.youtube.com/@SoundLabSUAC",
+    "niconicoUrl": "https://www.nicovideo.jp/user/146138713"
+  },
+  {
+    "id": "5",
+    "catalogId": "SL-006",
+    "title": "Coffee cup",
+    "genreCategory": "",
+    "tags": ["SOUND", "VISUAL", "MOTION"],
+    "description": "作曲：かにさん ／ イラスト：唾涙 ／ MV：そら",
+    "cover": "",
+    "c": "#5eead4",
+    "c2": "#ff7eb6",
+    "credits": {
+      "sound": "かにさん",
+      "visual": "唾涙",
+      "motion": "そら"
+    },
+    "youtubeId": "",
+    "youtubeUrl": "https://www.youtube.com/@SoundLabSUAC",
+    "niconicoUrl": "https://www.nicovideo.jp/user/146138713"
+  },
+  {
+    "id": "6",
+    "catalogId": "SL-007",
+    "title": "降りなさいシンジくん",
+    "genreCategory": "",
+    "tags": ["SOUND", "VISUAL", "MOTION"],
+    "description": "作曲：草の根 ／ イラスト：おひたし ／ MV：おひたし",
+    "cover": "",
+    "c": "#7f95c9",
+    "c2": "#b9c4e6",
+    "credits": {
+      "sound": "草の根",
+      "visual": "おひたし",
+      "motion": "おひたし"
     },
     "youtubeId": "",
     "youtubeUrl": "https://www.youtube.com/@SoundLabSUAC",

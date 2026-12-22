@@ -11,34 +11,30 @@
   const FALLBACK_TRACKS = [
     {
       id: '0',
-      catalogId: 'SL-005',
-      title: 'Resonance — Compilation Vol.05',
-      genreCategory: 'vocaloid',
-      tags: ['VOCALOID', 'Pops'],
-      description: 'VOCALOIDとポップスを中心に、楽曲制作からイラスト・MV制作まで学生メンバーが手掛けた作品イメージ。透明感のあるメロディと都会的なサウンドです。',
-      cover: 'assets/work-01.png',
-      credits: {
-        sound: 'SOUND部門（作曲・調声・Mix）',
-        visual: 'VISUAL部門（ジャケット・ロゴ）',
-        motion: 'MOTION部門（リリックMV）',
-      },
+      catalogId: 'SL-001',
+      title: 'Insomniar',
+      genreCategory: '',
+      tags: ['SOUND', 'VISUAL', 'MOTION'],
+      description: '作曲：かさ ／ イラスト：かさ ／ MV：そら',
+      cover: '',
+      c: '#a78bfa',
+      c2: '#60a5fa',
+      credits: { sound: 'かさ', visual: 'かさ', motion: 'そら' },
       youtubeId: '',
       youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
       niconicoUrl: 'https://www.nicovideo.jp/user/146138713',
     },
     {
       id: '1',
-      catalogId: 'SL-004',
-      title: 'Neon Horizon EP',
-      genreCategory: 'rock',
-      tags: ['Rock', 'Synth'],
-      description: '疾走感のあるアルペジオとロックなエネルギーが交差するサウンドイメージ。MVの映像演出やモーショングラフィックスまで学生が一貫して制作しています。',
-      cover: 'assets/work-02.png',
-      credits: {
-        sound: 'SOUND部門（バンド・シンセ編曲）',
-        visual: 'VISUAL部門（アートワーク・背景）',
-        motion: 'MOTION部門（映像編集・演出）',
-      },
+      catalogId: 'SL-002',
+      title: 'Pixel highway',
+      genreCategory: '',
+      tags: ['SOUND', 'VISUAL', 'MOTION'],
+      description: '作曲：Bloomlover ／ イラスト：Bloomlover ／ MV：岩井珠希',
+      cover: '',
+      c: '#c4b5fd',
+      c2: '#f0abfc',
+      credits: { sound: 'Bloomlover', visual: 'Bloomlover', motion: '岩井珠希' },
       youtubeId: '',
       youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
       niconicoUrl: 'https://www.nicovideo.jp/user/146138713',
@@ -46,16 +42,74 @@
     {
       id: '2',
       catalogId: 'SL-003',
-      title: 'After Hours — Lo-Fi Sessions',
-      genreCategory: 'pops',
-      tags: ['Pops', 'NFC Goods'],
-      description: 'NFCキーホルダーなど楽曲グッズとして手元に置いて聴きたくなる、あたたかなコード感とメロウなポップスサウンドのイメージです。',
-      cover: 'assets/work-03.png',
-      credits: {
-        sound: 'SOUND部門（トラックメイク・音響）',
-        visual: 'VISUAL部門（NFCグッズ・グラフィック）',
-        motion: 'MOTION部門（ティザー動画）',
-      },
+      title: '鼈甲飴',
+      genreCategory: '',
+      tags: ['SOUND', 'VISUAL', 'MOTION'],
+      description: '作曲：BÅU ／ イラスト：ぱーこ ／ MV：岩井珠希',
+      cover: '',
+      c: '#7fb7d6',
+      c2: '#f5b942',
+      credits: { sound: 'BÅU', visual: 'ぱーこ', motion: '岩井珠希' },
+      youtubeId: '',
+      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
+      niconicoUrl: 'https://www.nicovideo.jp/user/146138713',
+    },
+    {
+      id: '3',
+      catalogId: 'SL-004',
+      title: 'Fool for you!',
+      genreCategory: '',
+      tags: ['SOUND', 'VISUAL', 'MOTION'],
+      description: '作曲：pωq ／ イラスト：pωq ／ MV：るり',
+      cover: '',
+      c: '#ff4d6d',
+      c2: '#ffa3b5',
+      credits: { sound: 'pωq', visual: 'pωq', motion: 'るり' },
+      youtubeId: '',
+      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
+      niconicoUrl: 'https://www.nicovideo.jp/user/146138713',
+    },
+    {
+      id: '4',
+      catalogId: 'SL-005',
+      title: '綴じ穴ズ：オン：ザ：ボディ',
+      genreCategory: '',
+      tags: ['SOUND', 'VISUAL', 'MOTION'],
+      description: '作曲：マサムネ ／ イラスト：やるきげんき ／ MV：おひたし',
+      cover: '',
+      c: '#ff8a3d',
+      c2: '#f7e163',
+      credits: { sound: 'マサムネ', visual: 'やるきげんき', motion: 'おひたし' },
+      youtubeId: '',
+      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
+      niconicoUrl: 'https://www.nicovideo.jp/user/146138713',
+    },
+    {
+      id: '5',
+      catalogId: 'SL-006',
+      title: 'Coffee cup',
+      genreCategory: '',
+      tags: ['SOUND', 'VISUAL', 'MOTION'],
+      description: '作曲：かにさん ／ イラスト：唾涙 ／ MV：そら',
+      cover: '',
+      c: '#5eead4',
+      c2: '#ff7eb6',
+      credits: { sound: 'かにさん', visual: '唾涙', motion: 'そら' },
+      youtubeId: '',
+      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
+      niconicoUrl: 'https://www.nicovideo.jp/user/146138713',
+    },
+    {
+      id: '6',
+      catalogId: 'SL-007',
+      title: '降りなさいシンジくん',
+      genreCategory: '',
+      tags: ['SOUND', 'VISUAL', 'MOTION'],
+      description: '作曲：草の根 ／ イラスト：おひたし ／ MV：おひたし',
+      cover: '',
+      c: '#7f95c9',
+      c2: '#b9c4e6',
+      credits: { sound: '草の根', visual: 'おひたし', motion: 'おひたし' },
       youtubeId: '',
       youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
       niconicoUrl: 'https://www.nicovideo.jp/user/146138713',
@@ -82,7 +136,28 @@
   const getTrackThumbnail = (track) => {
     if (track?.cover) return track.cover;
     const videoId = getTrackVideoId(track);
-    return videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : 'assets/work-01.png';
+    return videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : '';
+  };
+
+  const createGradientArt = (track, compact = false) => {
+    const art = document.createElement('div');
+    art.className = compact ? 'track-gradient-art track-gradient-art--compact' : 'track-gradient-art';
+    const c1 = track?.c || '#1d63ed';
+    const c2 = track?.c2 || '#0ea5e9';
+    art.style.background = `linear-gradient(135deg, ${c1} 0%, ${c2} 100%)`;
+
+    const cat = document.createElement('span');
+    cat.className = 'track-gradient-cat';
+    cat.textContent = track?.catalogId || '';
+    art.appendChild(cat);
+
+    if (!compact) {
+      const title = document.createElement('span');
+      title.className = 'track-gradient-title';
+      title.textContent = track?.title || '';
+      art.appendChild(title);
+    }
+    return art;
   };
 
   /* ------------------------------------------------------------------------
@@ -159,6 +234,7 @@
   const elNext = document.getElementById('btn-next');
   const elWatchLink = document.getElementById('yt-watch-link');
   const elNicoLink = document.getElementById('yt-nico-link');
+  const elTrackCount = document.getElementById('track-count');
   const elTracklistGrid = document.getElementById('tracklist-grid');
   const elTracklistEmpty = document.getElementById('tracklist-empty');
   const genreButtons = Array.from(document.querySelectorAll('[data-genre]'));
@@ -210,10 +286,16 @@
     placeholder.target = '_blank';
     placeholder.rel = 'noopener noreferrer';
 
-    const bg = document.createElement('img');
-    bg.className = 'yt-placeholder-img';
-    bg.src = getTrackThumbnail(track);
-    bg.alt = `${track.title} サムネイル`;
+    const thumbUrl = getTrackThumbnail(track);
+    if (thumbUrl) {
+      const bg = document.createElement('img');
+      bg.className = 'yt-placeholder-img';
+      bg.src = thumbUrl;
+      bg.alt = `${track.title} サムネイル`;
+      placeholder.appendChild(bg);
+    } else {
+      placeholder.appendChild(createGradientArt(track, false));
+    }
 
     const overlay = document.createElement('div');
     overlay.className = 'yt-placeholder-overlay';
@@ -227,7 +309,7 @@
     hint.textContent = '※ data/tracks.json の youtubeId に動画IDを設定するとここに埋め込み表示されます';
 
     overlay.append(badge, hint);
-    placeholder.append(bg, overlay);
+    placeholder.appendChild(overlay);
     elEmbedWrap.appendChild(placeholder);
   };
 
@@ -235,20 +317,25 @@
     if (!elCredits) return;
     elCredits.textContent = '';
     const items = [
-      { key: 'SOUND', value: credits.sound, cls: 'credit-pill--sound' },
-      { key: 'VISUAL', value: credits.visual, cls: 'credit-pill--visual' },
-      { key: 'MOTION', value: credits.motion, cls: 'credit-pill--motion' },
+      { key: 'SOUND', role: '作曲', value: credits.sound, cls: 'credit-box--sound' },
+      { key: 'VISUAL', role: 'イラスト', value: credits.visual, cls: 'credit-box--visual' },
+      { key: 'MOTION', role: 'MV', value: credits.motion, cls: 'credit-box--motion' },
     ];
-    items.forEach(({ key, value, cls }) => {
+    items.forEach(({ key, role, value, cls }) => {
       if (!value) return;
-      const pill = document.createElement('span');
-      pill.className = `credit-pill ${cls}`;
-      const label = document.createElement('strong');
-      label.textContent = key;
-      const text = document.createElement('span');
-      text.textContent = value;
-      pill.append(label, text);
-      elCredits.appendChild(pill);
+      const box = document.createElement('div');
+      box.className = `credit-box ${cls}`;
+
+      const head = document.createElement('span');
+      head.className = 'credit-box-label';
+      head.textContent = `${key} · ${role}`;
+
+      const name = document.createElement('span');
+      name.className = 'credit-box-name';
+      name.textContent = value;
+
+      box.append(head, name);
+      elCredits.appendChild(box);
     });
   };
 
@@ -304,6 +391,10 @@
       (t) => currentGenre === 'all' || t.genreCategory === currentGenre
     );
 
+    if (elTrackCount) {
+      elTrackCount.textContent =
+        currentGenre === 'all' ? `全${tracks.length}曲` : `${filtered.length}件表示`;
+    }
     if (elTracklistEmpty) elTracklistEmpty.hidden = filtered.length > 0;
 
     filtered.forEach((track) => {
@@ -316,12 +407,17 @@
 
       const coverWrap = document.createElement('div');
       coverWrap.className = 'track-card-cover';
-      const img = document.createElement('img');
-      img.src = getTrackThumbnail(track);
-      img.alt = `${track.title} サムネイル`;
-      img.width = 160;
-      img.height = 160;
-      coverWrap.appendChild(img);
+      const thumbUrl = getTrackThumbnail(track);
+      if (thumbUrl) {
+        const img = document.createElement('img');
+        img.src = thumbUrl;
+        img.alt = `${track.title} サムネイル`;
+        img.width = 128;
+        img.height = 72;
+        coverWrap.appendChild(img);
+      } else {
+        coverWrap.appendChild(createGradientArt(track, true));
+      }
 
       const info = document.createElement('div');
       info.className = 'track-card-info';
@@ -333,23 +429,18 @@
       cat.textContent = track.catalogId || '';
       const mode = document.createElement('span');
       mode.className = 'mono-label';
-      mode.textContent = getTrackVideoId(track) ? 'YOUTUBE' : 'CHANNEL';
+      mode.textContent = getTrackVideoId(track) ? 'YOUTUBE' : 'READY';
       meta.append(cat, mode);
 
       const title = document.createElement('h3');
       title.className = 'track-card-title';
       title.textContent = track.title;
 
-      const tagsWrap = document.createElement('div');
-      tagsWrap.className = 'work-tags';
-      (track.tags || []).forEach((t) => {
-        const tg = document.createElement('span');
-        tg.className = 'tag';
-        tg.textContent = t;
-        tagsWrap.appendChild(tg);
-      });
+      const sub = document.createElement('p');
+      sub.className = 'track-card-sub';
+      sub.textContent = track.credits?.sound ? `作曲：${track.credits.sound}` : '';
 
-      info.append(meta, title, tagsWrap);
+      info.append(meta, title, sub);
 
       const action = document.createElement('span');
       action.className = 'track-card-action';
@@ -359,9 +450,11 @@
       card.append(coverWrap, info, action);
       card.addEventListener('click', () => {
         selectTrack(idx, true);
-        const stage = document.getElementById('yt-stage');
-        if (stage) {
-          stage.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+        if (window.innerWidth < 960) {
+          const stage = document.getElementById('yt-stage');
+          if (stage) {
+            stage.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+          }
         }
       });
 
