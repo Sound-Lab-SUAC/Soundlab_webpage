@@ -1,12 +1,18 @@
 /* ==========================================================================
    Sound Lab. — Top Page Scripts (index.html)
-   Loads events dynamically from data/events.json
+   Depends on js/common.js (window.SoundLab)
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const {
+    prefersReducedMotion,
+    getTrackVideoId,
+    createGradientArt,
+    loadTracks,
+    initChrome,
+  } = window.SoundLab;
 
   const FALLBACK_EVENTS = [
     {
@@ -76,28 +82,9 @@
   ];
 
   /* ------------------------------------------------------------------------
-     1. Sticky Header & Back-to-Top Visibility
+     1. Shared Header, Drawer & Back-to-Top
      ------------------------------------------------------------------------ */
-  const header = document.getElementById('site-header');
-  const backToTopBtn = document.getElementById('back-to-top');
-
-  const updateScrollUI = () => {
-    const y = window.scrollY || window.pageYOffset;
-    if (header) header.classList.toggle('is-scrolled', y > 16);
-    if (backToTopBtn) backToTopBtn.classList.toggle('is-visible', y > 420);
-  };
-
-  window.addEventListener('scroll', updateScrollUI, { passive: true });
-  updateScrollUI();
-
-  document.querySelectorAll('[data-scroll-top]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      window.scrollTo({
-        top: 0,
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-      });
-    });
-  });
+  initChrome();
 
   /* ------------------------------------------------------------------------
      2. Active Navigation Highlighting via IntersectionObserver
@@ -133,56 +120,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Accessible Mobile Menu Drawer
-     ------------------------------------------------------------------------ */
-  const menuToggle = document.getElementById('menu-toggle');
-  const mobileDrawer = document.getElementById('mobile-drawer');
-
-  const setDrawerState = (open) => {
-    if (!menuToggle || !mobileDrawer) return;
-    mobileDrawer.classList.toggle('is-open', open);
-    mobileDrawer.setAttribute('aria-hidden', String(!open));
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
-    document.body.classList.toggle('drawer-open', open);
-
-    if (open) {
-      mobileDrawer.querySelector('.drawer-close')?.focus();
-    } else {
-      menuToggle.focus();
-    }
-  };
-
-  if (menuToggle && mobileDrawer) {
-    menuToggle.addEventListener('click', () => {
-      setDrawerState(!mobileDrawer.classList.contains('is-open'));
-    });
-
-    mobileDrawer.querySelectorAll('[data-close-drawer]').forEach((el) => {
-      el.addEventListener('click', () => setDrawerState(false));
-    });
-
-    mobileDrawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        if (mobileDrawer.classList.contains('is-open')) {
-          mobileDrawer.classList.remove('is-open');
-          mobileDrawer.setAttribute('aria-hidden', 'true');
-          menuToggle.setAttribute('aria-expanded', 'false');
-          menuToggle.setAttribute('aria-label', 'メニューを開く');
-          document.body.classList.remove('drawer-open');
-        }
-      });
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) {
-        setDrawerState(false);
-      }
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     4. Hero Live Waveform Canvas
+     3. Hero Live Waveform Canvas
      ------------------------------------------------------------------------ */
   const canvas = document.getElementById('hero-waveform');
   const heroSection = document.getElementById('home');
@@ -222,8 +160,7 @@
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
 
-        const step = 3;
-        for (let x = 0; x <= cssWidth; x += step) {
+        for (let x = 0; x <= cssWidth; x += 3) {
           const norm = x / cssWidth;
           const envelope = Math.sin(norm * Math.PI);
           const harmonic =
@@ -276,7 +213,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Dynamic Events Loader (data/events.json) & Category Filter
+     4. Dynamic Events Loader (data/events.json) & Category Filter
      ------------------------------------------------------------------------ */
   const eventsGrid = document.getElementById('events-grid');
   const eventsEmpty = document.getElementById('events-empty');
@@ -318,6 +255,9 @@
       eventsEmpty.hidden = visibleEvents.length > 0;
     }
 
+    const allowedStatus = ['recruiting', 'planned', 'open'];
+    const allowedTags = ['purple', 'cyan', 'orange'];
+
     visibleEvents.forEach((ev) => {
       const card = document.createElement('article');
       card.className = 'event-card';
@@ -337,7 +277,6 @@
       dateBox.append(dateMain, dateSub);
 
       const status = document.createElement('span');
-      const allowedStatus = ['recruiting', 'planned', 'open'];
       const st = allowedStatus.includes(ev.statusType) ? ev.statusType : 'planned';
       status.className = `status-badge status-badge--${st}`;
       status.textContent = ev.status || '';
@@ -346,7 +285,6 @@
       const tagsWrap = document.createElement('div');
       tagsWrap.className = 'event-tags';
       const tag = document.createElement('span');
-      const allowedTags = ['purple', 'cyan', 'orange'];
       const ts = allowedTags.includes(ev.tagStyle) ? ev.tagStyle : 'orange';
       tag.className = `tag tag--${ts}`;
       tag.textContent = ev.categoryLabel || '';
@@ -414,120 +352,16 @@
   loadEvents();
 
   /* ------------------------------------------------------------------------
-     5b. Dynamic Works Loader (data/tracks.json — YouTube Embeds)
+     5. Dynamic Works Teaser Loader (data/tracks.json — Featured 3)
      ------------------------------------------------------------------------ */
   const worksGrid = document.getElementById('works-grid');
-
-  const FALLBACK_TRACKS = [
-    {
-      id: '0',
-      catalogId: 'SL-001',
-      title: 'Insomniar',
-      genreCategory: '',
-      tags: ['SOUND', 'VISUAL', 'MOTION'],
-      description: '作曲：かさ ／ イラスト：かさ ／ MV：そら',
-      cover: '',
-      c: '#a78bfa',
-      c2: '#60a5fa',
-      youtubeId: '',
-      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
-    },
-    {
-      id: '1',
-      catalogId: 'SL-002',
-      title: 'Pixel highway',
-      genreCategory: '',
-      tags: ['SOUND', 'VISUAL', 'MOTION'],
-      description: '作曲：Bloomlover ／ イラスト：Bloomlover ／ MV：岩井珠希',
-      cover: '',
-      c: '#c4b5fd',
-      c2: '#f0abfc',
-      youtubeId: '',
-      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
-    },
-    {
-      id: '2',
-      catalogId: 'SL-003',
-      title: '鼈甲飴',
-      genreCategory: '',
-      tags: ['SOUND', 'VISUAL', 'MOTION'],
-      description: '作曲：BÅU ／ イラスト：ぱーこ ／ MV：岩井珠希',
-      cover: '',
-      c: '#7fb7d6',
-      c2: '#f5b942',
-      youtubeId: '',
-      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
-    },
-    {
-      id: '3',
-      catalogId: 'SL-004',
-      title: 'Fool for you!',
-      genreCategory: '',
-      tags: ['SOUND', 'VISUAL', 'MOTION'],
-      description: '作曲：pωq ／ イラスト：pωq ／ MV：るり',
-      cover: '',
-      c: '#ff4d6d',
-      c2: '#ffa3b5',
-      youtubeId: '',
-      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
-    },
-    {
-      id: '4',
-      catalogId: 'SL-005',
-      title: '綴じ穴ズ：オン：ザ：ボディ',
-      genreCategory: '',
-      tags: ['SOUND', 'VISUAL', 'MOTION'],
-      description: '作曲：マサムネ ／ イラスト：やるきげんき ／ MV：おひたし',
-      cover: '',
-      c: '#ff8a3d',
-      c2: '#f7e163',
-      youtubeId: '',
-      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
-    },
-    {
-      id: '5',
-      catalogId: 'SL-006',
-      title: 'Coffee cup',
-      genreCategory: '',
-      tags: ['SOUND', 'VISUAL', 'MOTION'],
-      description: '作曲：かにさん ／ イラスト：唾涙 ／ MV：そら',
-      cover: '',
-      c: '#5eead4',
-      c2: '#ff7eb6',
-      youtubeId: '',
-      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
-    },
-    {
-      id: '6',
-      catalogId: 'SL-007',
-      title: '降りなさいシンジくん',
-      genreCategory: '',
-      tags: ['SOUND', 'VISUAL', 'MOTION'],
-      description: '作曲：草の根 ／ イラスト：おひたし ／ MV：おひたし',
-      cover: '',
-      c: '#7f95c9',
-      c2: '#b9c4e6',
-      youtubeId: '',
-      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
-    },
-  ];
-
-  const extractYouTubeId = (value) => {
-    if (!value) return '';
-    const trimmed = String(value).trim();
-    if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
-    const match = trimmed.match(
-      /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/
-    );
-    return match ? match[1] : '';
-  };
 
   const renderWorks = (items) => {
     if (!worksGrid) return;
     worksGrid.textContent = '';
 
     items.slice(0, 3).forEach((track) => {
-      const videoId = extractYouTubeId(track.youtubeId) || extractYouTubeId(track.youtubeUrl);
+      const videoId = getTrackVideoId(track);
 
       const card = document.createElement('article');
       card.className = 'work-card';
@@ -559,16 +393,7 @@
           img.height = 338;
           thumbLink.appendChild(img);
         } else {
-          const art = document.createElement('div');
-          art.className = 'track-gradient-art';
-          const c1 = track.c || '#1d63ed';
-          const c2 = track.c2 || '#0ea5e9';
-          art.style.background = `linear-gradient(135deg, ${c1} 0%, ${c2} 100%)`;
-          const artTitle = document.createElement('span');
-          artTitle.className = 'track-gradient-title';
-          artTitle.textContent = track.title || '';
-          art.appendChild(artTitle);
-          thumbLink.appendChild(art);
+          thumbLink.appendChild(createGradientArt(track, false));
         }
         const badge = document.createElement('span');
         badge.className = 'yt-thumb-play';
@@ -614,19 +439,9 @@
     });
   };
 
-  const loadWorks = async () => {
-    if (!worksGrid) return;
-    try {
-      const res = await fetch('data/tracks.json', { cache: 'no-cache' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      renderWorks(Array.isArray(data) && data.length ? data : FALLBACK_TRACKS);
-    } catch {
-      renderWorks(FALLBACK_TRACKS);
-    }
-  };
-
-  loadWorks();
+  if (worksGrid) {
+    loadTracks().then(renderWorks);
+  }
 
   /* ------------------------------------------------------------------------
      6. FAQ Accordion

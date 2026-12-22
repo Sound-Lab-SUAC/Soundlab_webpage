@@ -24,6 +24,7 @@
     rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css" />
+  <script src="js/common.js" defer></script>
   <script src="js/works.js" defer></script>
 </head>
 
@@ -35,23 +36,22 @@
     <div class="container header-inner">
       <a class="brand" href="index.html#home" aria-label="Sound Lab. ホームへ戻る">
         <span class="brand-logo" aria-hidden="true">
-          <img src="assets/soundlab-logo.webp" alt="" width="39" height="28" />
+          <img src="assets/soundlab-logo.webp" alt="" width="61" height="44" />
         </span>
-        <span class="brand-text">Sound Lab<span class="brand-dot">.</span></span>
       </a>
 
       <nav class="site-nav" aria-label="メインナビゲーション">
         <ul class="nav-list">
           <li><a class="nav-link" href="index.html#home">Home</a></li>
-          <li><a class="nav-link" href="index.html#events">Events</a></li>
           <li><a class="nav-link" href="index.html#about">About</a></li>
+          <li><a class="nav-link" href="index.html#works">Works</a></li>
+          <li><a class="nav-link" href="index.html#events">Events</a></li>
           <li><a class="nav-link" href="index.html#faq">FAQ</a></li>
-          <li><a class="nav-link" href="index.html#contact">見学・入部</a></li>
+          <li><a class="nav-link" href="index.html#contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-primary btn-sm header-cta" href="index.html#works">Works</a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false"
           aria-controls="mobile-drawer">
           <span class="menu-toggle-bar" aria-hidden="true"></span>
@@ -67,7 +67,9 @@
     <div class="mobile-drawer-backdrop" data-close-drawer></div>
     <nav class="mobile-drawer-panel" aria-label="モバイルナビゲーション">
       <div class="mobile-drawer-head">
-        <span class="brand-text">Sound Lab<span class="brand-dot">.</span></span>
+        <span class="brand-logo">
+          <img src="assets/soundlab-logo.webp" alt="Sound Lab." width="50" height="36" />
+        </span>
         <button class="drawer-close" type="button" aria-label="メニューを閉じる" data-close-drawer>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round">
@@ -78,14 +80,12 @@
       </div>
       <ul class="mobile-nav-list">
         <li><a class="mobile-nav-link" href="index.html#home"><span>01</span>Home</a></li>
-        <li><a class="mobile-nav-link" href="index.html#events"><span>02</span>Events</a></li>
-        <li><a class="mobile-nav-link" href="index.html#about"><span>03</span>About</a></li>
-        <li><a class="mobile-nav-link" href="index.html#faq"><span>04</span>FAQ</a></li>
-        <li><a class="mobile-nav-link" href="index.html#contact"><span>05</span>見学・入部</a></li>
+        <li><a class="mobile-nav-link" href="index.html#about"><span>02</span>About</a></li>
+        <li><a class="mobile-nav-link" href="index.html#works"><span>03</span>Works</a></li>
+        <li><a class="mobile-nav-link" href="index.html#events"><span>04</span>Events</a></li>
+        <li><a class="mobile-nav-link" href="index.html#faq"><span>05</span>FAQ</a></li>
+        <li><a class="mobile-nav-link" href="index.html#contact"><span>06</span>Contact</a></li>
       </ul>
-      <div class="mobile-drawer-footer">
-        <a class="btn btn-primary btn-block" href="index.html#works">Works</a>
-      </div>
     </nav>
   </div>
 
@@ -141,18 +141,43 @@
           <div class="works-main-stage" id="yt-stage" aria-label="YouTube 再生と楽曲情報">
             <div class="yt-embed-wrap" id="yt-embed-wrap"></div>
 
-            <div class="yt-details-panel">
-              <div class="yt-details-top">
-                <div class="yt-top-meta">
-                  <span class="yt-cat" id="yt-cat">SL-001</span>
-                  <div class="work-tags" id="yt-tags"></div>
-                </div>
-                <div class="yt-nav-row" role="group" aria-label="作品切り替え">
-                  <button class="btn btn-secondary btn-sm" id="btn-prev" type="button">← 前の曲</button>
-                  <button class="btn btn-secondary btn-sm" id="btn-next" type="button">次の曲 →</button>
-                </div>
+            <!-- Player Bar: Seek + Play / Skip Controls -->
+            <div class="yt-player-bar" aria-label="再生コントロール">
+              <div class="yt-scrub-row">
+                <span class="player-time" id="yt-current">0:00</span>
+                <input class="player-range" id="yt-seek" type="range" min="0" max="100" step="0.5" value="0"
+                  aria-label="再生位置" disabled />
+                <span class="player-time" id="yt-duration">0:00</span>
               </div>
+              <div class="yt-transport" role="group" aria-label="再生・スキップ">
+                <button class="transport-btn" id="btn-prev" type="button" aria-label="前の曲へスキップ">
+                  <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <rect x="4" y="4" width="2.2" height="12" rx="1" />
+                    <path d="M15.5 4.2v11.6L7.2 10l8.3-5.8z" />
+                  </svg>
+                </button>
+                <button class="transport-btn transport-btn--primary" id="btn-play" type="button" aria-label="再生">
+                  <svg class="icon-play" viewBox="0 0 20 20" width="22" height="22" fill="currentColor"
+                    aria-hidden="true">
+                    <path d="M6.2 4v12l9.8-6-9.8-6z" />
+                  </svg>
+                  <svg class="icon-pause" viewBox="0 0 20 20" width="22" height="22" fill="currentColor"
+                    aria-hidden="true">
+                    <rect x="5" y="4" width="3.5" height="12" rx="1" />
+                    <rect x="11.5" y="4" width="3.5" height="12" rx="1" />
+                  </svg>
+                </button>
+                <button class="transport-btn" id="btn-next" type="button" aria-label="次の曲へスキップ">
+                  <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <path d="M4.5 4.2v11.6L12.8 10 4.5 4.2z" />
+                    <rect x="13.8" y="4" width="2.2" height="12" rx="1" />
+                  </svg>
+                </button>
+              </div>
+            </div>
 
+            <!-- Details & Credits Below Video -->
+            <div class="yt-details-panel">
               <h2 class="yt-title" id="yt-title">Insomniar</h2>
 
               <div class="yt-credits-grid" id="yt-credits" aria-label="制作クレジット"></div>
@@ -223,9 +248,9 @@
 
       <nav class="footer-nav" aria-label="フッターナビゲーション">
         <a href="index.html#home">Home</a>
-        <a href="index.html#events">Events</a>
         <a href="index.html#about">About</a>
-        <a href="works.html">Works</a>
+        <a href="index.html#works">Works</a>
+        <a href="index.html#events">Events</a>
         <a href="index.html#faq">FAQ</a>
         <a href="index.html#contact">Contact</a>
       </nav>

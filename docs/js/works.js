@@ -1,236 +1,39 @@
 /* ==========================================================================
    Sound Lab. — Works Showcase Page (works.html)
-   Loads works from data/tracks.json and renders YouTube embeds
+   Depends on js/common.js (window.SoundLab)
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const FALLBACK_TRACKS = [
-    {
-      id: '0',
-      catalogId: 'SL-001',
-      title: 'Insomniar',
-      genreCategory: '',
-      tags: ['SOUND', 'VISUAL', 'MOTION'],
-      description: '作曲：かさ ／ イラスト：かさ ／ MV：そら',
-      cover: '',
-      c: '#a78bfa',
-      c2: '#60a5fa',
-      credits: { sound: 'かさ', visual: 'かさ', motion: 'そら' },
-      youtubeId: '',
-      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
-      niconicoUrl: 'https://www.nicovideo.jp/user/146138713',
-    },
-    {
-      id: '1',
-      catalogId: 'SL-002',
-      title: 'Pixel highway',
-      genreCategory: '',
-      tags: ['SOUND', 'VISUAL', 'MOTION'],
-      description: '作曲：Bloomlover ／ イラスト：Bloomlover ／ MV：岩井珠希',
-      cover: '',
-      c: '#c4b5fd',
-      c2: '#f0abfc',
-      credits: { sound: 'Bloomlover', visual: 'Bloomlover', motion: '岩井珠希' },
-      youtubeId: '',
-      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
-      niconicoUrl: 'https://www.nicovideo.jp/user/146138713',
-    },
-    {
-      id: '2',
-      catalogId: 'SL-003',
-      title: '鼈甲飴',
-      genreCategory: '',
-      tags: ['SOUND', 'VISUAL', 'MOTION'],
-      description: '作曲：BÅU ／ イラスト：ぱーこ ／ MV：岩井珠希',
-      cover: '',
-      c: '#7fb7d6',
-      c2: '#f5b942',
-      credits: { sound: 'BÅU', visual: 'ぱーこ', motion: '岩井珠希' },
-      youtubeId: '',
-      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
-      niconicoUrl: 'https://www.nicovideo.jp/user/146138713',
-    },
-    {
-      id: '3',
-      catalogId: 'SL-004',
-      title: 'Fool for you!',
-      genreCategory: '',
-      tags: ['SOUND', 'VISUAL', 'MOTION'],
-      description: '作曲：pωq ／ イラスト：pωq ／ MV：るり',
-      cover: '',
-      c: '#ff4d6d',
-      c2: '#ffa3b5',
-      credits: { sound: 'pωq', visual: 'pωq', motion: 'るり' },
-      youtubeId: '',
-      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
-      niconicoUrl: 'https://www.nicovideo.jp/user/146138713',
-    },
-    {
-      id: '4',
-      catalogId: 'SL-005',
-      title: '綴じ穴ズ：オン：ザ：ボディ',
-      genreCategory: '',
-      tags: ['SOUND', 'VISUAL', 'MOTION'],
-      description: '作曲：マサムネ ／ イラスト：やるきげんき ／ MV：おひたし',
-      cover: '',
-      c: '#ff8a3d',
-      c2: '#f7e163',
-      credits: { sound: 'マサムネ', visual: 'やるきげんき', motion: 'おひたし' },
-      youtubeId: '',
-      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
-      niconicoUrl: 'https://www.nicovideo.jp/user/146138713',
-    },
-    {
-      id: '5',
-      catalogId: 'SL-006',
-      title: 'Coffee cup',
-      genreCategory: '',
-      tags: ['SOUND', 'VISUAL', 'MOTION'],
-      description: '作曲：かにさん ／ イラスト：唾涙 ／ MV：そら',
-      cover: '',
-      c: '#5eead4',
-      c2: '#ff7eb6',
-      credits: { sound: 'かにさん', visual: '唾涙', motion: 'そら' },
-      youtubeId: '',
-      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
-      niconicoUrl: 'https://www.nicovideo.jp/user/146138713',
-    },
-    {
-      id: '6',
-      catalogId: 'SL-007',
-      title: '降りなさいシンジくん',
-      genreCategory: '',
-      tags: ['SOUND', 'VISUAL', 'MOTION'],
-      description: '作曲：草の根 ／ イラスト：おひたし ／ MV：おひたし',
-      cover: '',
-      c: '#7f95c9',
-      c2: '#b9c4e6',
-      credits: { sound: '草の根', visual: 'おひたし', motion: 'おひたし' },
-      youtubeId: '',
-      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
-      niconicoUrl: 'https://www.nicovideo.jp/user/146138713',
-    },
-  ];
-
-  const extractYouTubeId = (value) => {
-    if (!value) return '';
-    const trimmed = String(value).trim();
-    if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
-    const patterns = [
-      /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
-    ];
-    for (const pattern of patterns) {
-      const match = trimmed.match(pattern);
-      if (match) return match[1];
-    }
-    return '';
-  };
-
-  const getTrackVideoId = (track) =>
-    extractYouTubeId(track?.youtubeId) || extractYouTubeId(track?.youtubeUrl);
-
-  const getTrackThumbnail = (track) => {
-    if (track?.cover) return track.cover;
-    const videoId = getTrackVideoId(track);
-    return videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : '';
-  };
-
-  const createGradientArt = (track, compact = false) => {
-    const art = document.createElement('div');
-    art.className = compact ? 'track-gradient-art track-gradient-art--compact' : 'track-gradient-art';
-    const c1 = track?.c || '#1d63ed';
-    const c2 = track?.c2 || '#0ea5e9';
-    art.style.background = `linear-gradient(135deg, ${c1} 0%, ${c2} 100%)`;
-
-    const cat = document.createElement('span');
-    cat.className = 'track-gradient-cat';
-    cat.textContent = track?.catalogId || '';
-    art.appendChild(cat);
-
-    if (!compact) {
-      const title = document.createElement('span');
-      title.className = 'track-gradient-title';
-      title.textContent = track?.title || '';
-      art.appendChild(title);
-    }
-    return art;
-  };
+  const {
+    prefersReducedMotion,
+    getTrackVideoId,
+    getTrackThumbnail,
+    createGradientArt,
+    formatTime,
+    loadTracks,
+    initChrome,
+  } = window.SoundLab;
 
   /* ------------------------------------------------------------------------
-     1. Sticky Header, Back-to-Top & Mobile Drawer
+     1. Shared Header, Drawer & Back-to-Top
      ------------------------------------------------------------------------ */
-  const header = document.getElementById('site-header');
-  const backToTopBtn = document.getElementById('back-to-top');
-
-  const updateScrollUI = () => {
-    const y = window.scrollY || window.pageYOffset;
-    if (header) header.classList.toggle('is-scrolled', y > 16);
-    if (backToTopBtn) backToTopBtn.classList.toggle('is-visible', y > 420);
-  };
-  window.addEventListener('scroll', updateScrollUI, { passive: true });
-  updateScrollUI();
-
-  document.querySelectorAll('[data-scroll-top]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    });
-  });
-
-  const menuToggle = document.getElementById('menu-toggle');
-  const mobileDrawer = document.getElementById('mobile-drawer');
-
-  const setDrawerState = (open) => {
-    if (!menuToggle || !mobileDrawer) return;
-    mobileDrawer.classList.toggle('is-open', open);
-    mobileDrawer.setAttribute('aria-hidden', String(!open));
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
-    document.body.classList.toggle('drawer-open', open);
-    if (open) {
-      mobileDrawer.querySelector('.drawer-close')?.focus();
-    } else {
-      menuToggle.focus();
-    }
-  };
-
-  if (menuToggle && mobileDrawer) {
-    menuToggle.addEventListener('click', () => {
-      setDrawerState(!mobileDrawer.classList.contains('is-open'));
-    });
-    mobileDrawer.querySelectorAll('[data-close-drawer]').forEach((el) => {
-      el.addEventListener('click', () => setDrawerState(false));
-    });
-    mobileDrawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        if (mobileDrawer.classList.contains('is-open')) {
-          mobileDrawer.classList.remove('is-open');
-          mobileDrawer.setAttribute('aria-hidden', 'true');
-          menuToggle.setAttribute('aria-expanded', 'false');
-          document.body.classList.remove('drawer-open');
-        }
-      });
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) {
-        setDrawerState(false);
-      }
-    });
-  }
+  initChrome();
 
   /* ------------------------------------------------------------------------
-     2. YouTube Embed Stage & Tracklist Rendering
+     2. YouTube Stage, IFrame Player API & Seek / Transport Controls
      ------------------------------------------------------------------------ */
+  const elStage = document.getElementById('yt-stage');
   const elEmbedWrap = document.getElementById('yt-embed-wrap');
-  const elCat = document.getElementById('yt-cat');
-  const elTags = document.getElementById('yt-tags');
   const elTitle = document.getElementById('yt-title');
   const elDesc = document.getElementById('yt-desc');
   const elCredits = document.getElementById('yt-credits');
+  const elCurrent = document.getElementById('yt-current');
+  const elDuration = document.getElementById('yt-duration');
+  const elSeek = document.getElementById('yt-seek');
   const elPrev = document.getElementById('btn-prev');
+  const elPlay = document.getElementById('btn-play');
   const elNext = document.getElementById('btn-next');
   const elWatchLink = document.getElementById('yt-watch-link');
   const elNicoLink = document.getElementById('yt-nico-link');
@@ -242,6 +45,85 @@
   let tracks = [];
   let currentIndex = 0;
   let currentGenre = 'all';
+  let isPlaying = false;
+  let isDraggingSeek = false;
+  let ytPlayer = null;
+  let ytApiPromise = null;
+  let ytPollTimer = null;
+
+  const stopPolling = () => {
+    if (ytPollTimer !== null) {
+      window.clearInterval(ytPollTimer);
+      ytPollTimer = null;
+    }
+  };
+
+  const resetSeekUI = (enabled = false) => {
+    if (elCurrent) elCurrent.textContent = '0:00';
+    if (elDuration) elDuration.textContent = '0:00';
+    if (elSeek) {
+      elSeek.value = '0';
+      elSeek.max = '100';
+      elSeek.disabled = !enabled;
+    }
+  };
+
+  const setPlayingUI = (playing) => {
+    isPlaying = playing;
+    if (elStage) elStage.classList.toggle('is-playing', playing);
+    if (elPlay) elPlay.setAttribute('aria-label', playing ? '一時停止' : '再生');
+  };
+
+  const startPolling = () => {
+    stopPolling();
+    ytPollTimer = window.setInterval(() => {
+      if (!ytPlayer || isDraggingSeek || typeof ytPlayer.getCurrentTime !== 'function') return;
+      const cur = ytPlayer.getCurrentTime() || 0;
+      const dur = ytPlayer.getDuration() || 0;
+      if (elCurrent) elCurrent.textContent = formatTime(cur);
+      if (dur > 0) {
+        if (elDuration) elDuration.textContent = formatTime(dur);
+        if (elSeek) {
+          elSeek.max = String(dur);
+          elSeek.value = String(Math.min(dur, cur));
+          elSeek.disabled = false;
+        }
+      }
+    }, 250);
+  };
+
+  const loadYouTubeAPI = () => {
+    if (window.YT && typeof window.YT.Player === 'function') {
+      return Promise.resolve(window.YT);
+    }
+    if (ytApiPromise) return ytApiPromise;
+
+    ytApiPromise = new Promise((resolve) => {
+      const prevCallback = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        if (typeof prevCallback === 'function') prevCallback();
+        resolve(window.YT);
+      };
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      tag.async = true;
+      document.head.appendChild(tag);
+    });
+    return ytApiPromise;
+  };
+
+  const destroyPlayer = () => {
+    stopPolling();
+    if (ytPlayer && typeof ytPlayer.destroy === 'function') {
+      try {
+        ytPlayer.destroy();
+      } catch {
+        // Ignore cleanup errors
+      }
+    }
+    ytPlayer = null;
+    setPlayingUI(false);
+  };
 
   const createYouTubeIcon = () => {
     const svgNS = 'http://www.w3.org/2000/svg';
@@ -260,26 +142,77 @@
     return svg;
   };
 
-  const renderEmbed = (track) => {
+  const mountYouTubePlayer = (videoId, autoplay = false) => {
     if (!elEmbedWrap) return;
+    destroyPlayer();
+    resetSeekUI(true);
     elEmbedWrap.textContent = '';
 
+    const mountNode = document.createElement('div');
+    mountNode.id = 'yt-player-mount';
+    mountNode.className = 'yt-embed-iframe';
+    elEmbedWrap.appendChild(mountNode);
+
+    loadYouTubeAPI().then((YT) => {
+      if (getTrackVideoId(tracks[currentIndex]) !== videoId) return;
+      ytPlayer = new YT.Player('yt-player-mount', {
+        host: 'https://www.youtube-nocookie.com',
+        videoId,
+        playerVars: {
+          rel: 0,
+          playsinline: 1,
+          enablejsapi: 1,
+          autoplay: autoplay ? 1 : 0,
+        },
+        events: {
+          onReady: (e) => {
+            const dur = e.target.getDuration() || 0;
+            if (dur > 0) {
+              if (elDuration) elDuration.textContent = formatTime(dur);
+              if (elSeek) elSeek.max = String(dur);
+            }
+          },
+          onStateChange: (e) => {
+            if (!window.YT?.PlayerState) return;
+            if (e.data === window.YT.PlayerState.PLAYING) {
+              setPlayingUI(true);
+              startPolling();
+            } else if (
+              e.data === window.YT.PlayerState.PAUSED ||
+              e.data === window.YT.PlayerState.ENDED
+            ) {
+              setPlayingUI(false);
+              stopPolling();
+            }
+          },
+        },
+      });
+    });
+  };
+
+  const renderEmbed = (track, autoplay = false) => {
+    if (!elEmbedWrap) return;
     const videoId = getTrackVideoId(track);
+
     if (videoId) {
-      const iframe = document.createElement('iframe');
-      iframe.className = 'yt-embed-iframe';
-      iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
-      iframe.title = `${track.title} — YouTube`;
-      iframe.allow =
-        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      iframe.setAttribute('allowfullscreen', '');
-      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      iframe.loading = 'lazy';
-      elEmbedWrap.appendChild(iframe);
+      if (ytPlayer && typeof ytPlayer.loadVideoById === 'function' && autoplay) {
+        resetSeekUI(true);
+        ytPlayer.loadVideoById(videoId);
+        return;
+      }
+      if (ytPlayer && typeof ytPlayer.cueVideoById === 'function' && !autoplay) {
+        resetSeekUI(true);
+        ytPlayer.cueVideoById(videoId);
+        return;
+      }
+      mountYouTubePlayer(videoId, autoplay);
       return;
     }
 
-    // Fallback card while youtubeId is not yet configured in data/tracks.json
+    destroyPlayer();
+    resetSeekUI(false);
+    elEmbedWrap.textContent = '';
+
     const placeholder = document.createElement('a');
     placeholder.className = 'yt-placeholder';
     placeholder.href = track.youtubeUrl || 'https://www.youtube.com/@SoundLabSUAC';
@@ -339,26 +272,16 @@
     });
   };
 
-  const selectTrack = (index, updateUrl = false) => {
+  const selectTrack = (index, updateUrl = false, autoplay = false) => {
     if (!tracks.length) return;
     currentIndex = (index + tracks.length) % tracks.length;
     const track = tracks[currentIndex];
     const videoId = getTrackVideoId(track);
 
-    renderEmbed(track);
+    renderEmbed(track, autoplay);
 
-    if (elCat) elCat.textContent = track.catalogId || '';
     if (elTitle) elTitle.textContent = track.title || '';
     if (elDesc) elDesc.textContent = track.description || '';
-    if (elTags) {
-      elTags.textContent = '';
-      (track.tags || []).forEach((tagText, idx) => {
-        const span = document.createElement('span');
-        span.className = idx === 0 ? 'tag tag--orange' : 'tag';
-        span.textContent = tagText;
-        elTags.appendChild(span);
-      });
-    }
     renderCredits(track.credits);
 
     if (elWatchLink) {
@@ -449,12 +372,9 @@
 
       card.append(coverWrap, info, action);
       card.addEventListener('click', () => {
-        selectTrack(idx, true);
-        if (window.innerWidth < 960) {
-          const stage = document.getElementById('yt-stage');
-          if (stage) {
-            stage.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
-          }
+        selectTrack(idx, true, true);
+        if (window.innerWidth < 1024 && elStage) {
+          elStage.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
         }
       });
 
@@ -462,8 +382,43 @@
     });
   };
 
-  elPrev?.addEventListener('click', () => selectTrack(currentIndex - 1, true));
-  elNext?.addEventListener('click', () => selectTrack(currentIndex + 1, true));
+  /* ------------------------------------------------------------------------
+     3. Bind Controls
+     ------------------------------------------------------------------------ */
+  elPlay?.addEventListener('click', () => {
+    const track = tracks[currentIndex];
+    if (!track) return;
+    const videoId = getTrackVideoId(track);
+    if (!videoId) {
+      window.open(track.youtubeUrl || 'https://www.youtube.com/@SoundLabSUAC', '_blank', 'noopener,noreferrer');
+      return;
+    }
+    if (!ytPlayer) {
+      mountYouTubePlayer(videoId, true);
+      return;
+    }
+    if (isPlaying) {
+      ytPlayer.pauseVideo();
+    } else {
+      ytPlayer.playVideo();
+    }
+  });
+
+  elPrev?.addEventListener('click', () => selectTrack(currentIndex - 1, true, isPlaying));
+  elNext?.addEventListener('click', () => selectTrack(currentIndex + 1, true, isPlaying));
+
+  elSeek?.addEventListener('input', () => {
+    isDraggingSeek = true;
+    if (elCurrent) elCurrent.textContent = formatTime(Number(elSeek.value));
+  });
+
+  elSeek?.addEventListener('change', () => {
+    const targetSec = Number(elSeek.value);
+    isDraggingSeek = false;
+    if (ytPlayer && typeof ytPlayer.seekTo === 'function') {
+      ytPlayer.seekTo(targetSec, true);
+    }
+  });
 
   genreButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -478,26 +433,16 @@
   });
 
   /* ------------------------------------------------------------------------
-     3. Init: Fetch data/tracks.json (with fallback)
+     4. Init
      ------------------------------------------------------------------------ */
-  const init = async () => {
-    try {
-      const res = await fetch('data/tracks.json', { cache: 'no-cache' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const loaded = await res.json();
-      tracks = Array.isArray(loaded) && loaded.length ? loaded : FALLBACK_TRACKS;
-    } catch {
-      tracks = FALLBACK_TRACKS;
-    }
-
+  loadTracks().then((loaded) => {
+    tracks = loaded;
     const params = new URLSearchParams(window.location.search);
     const requestedId = params.get('track');
     const foundIdx = requestedId ? tracks.findIndex((t) => String(t.id) === requestedId) : -1;
     currentIndex = foundIdx >= 0 ? foundIdx : 0;
 
-    selectTrack(currentIndex, false);
+    selectTrack(currentIndex, false, false);
     renderTracklist();
-  };
-
-  init();
+  });
 })();

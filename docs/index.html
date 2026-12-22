@@ -24,6 +24,7 @@
     rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css" />
+  <script src="js/common.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 
@@ -35,23 +36,22 @@
     <div class="container header-inner">
       <a class="brand" href="#home" aria-label="Sound Lab. ホームへ戻る">
         <span class="brand-logo" aria-hidden="true">
-          <img src="assets/soundlab-logo.webp" alt="" width="39" height="28" />
+          <img src="assets/soundlab-logo.webp" alt="" width="61" height="44" />
         </span>
-        <span class="brand-text">Sound Lab<span class="brand-dot">.</span></span>
       </a>
 
       <nav class="site-nav" aria-label="メインナビゲーション">
         <ul class="nav-list">
           <li><a class="nav-link is-active" href="#home">Home</a></li>
-          <li><a class="nav-link" href="#events">Events</a></li>
           <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#works">Works</a></li>
+          <li><a class="nav-link" href="#events">Events</a></li>
           <li><a class="nav-link" href="#faq">FAQ</a></li>
-          <li><a class="nav-link" href="#contact">見学・入部</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-primary btn-sm header-cta" href="#works">Works</a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false"
           aria-controls="mobile-drawer">
           <span class="menu-toggle-bar" aria-hidden="true"></span>
@@ -67,7 +67,9 @@
     <div class="mobile-drawer-backdrop" data-close-drawer></div>
     <nav class="mobile-drawer-panel" aria-label="モバイルナビゲーション">
       <div class="mobile-drawer-head">
-        <span class="brand-text">Sound Lab<span class="brand-dot">.</span></span>
+        <span class="brand-logo">
+          <img src="assets/soundlab-logo.webp" alt="Sound Lab." width="50" height="36" />
+        </span>
         <button class="drawer-close" type="button" aria-label="メニューを閉じる" data-close-drawer>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round">
@@ -81,21 +83,21 @@
           <a class="mobile-nav-link" href="#home"><span>01</span>Home</a>
         </li>
         <li>
-          <a class="mobile-nav-link" href="#events"><span>02</span>Events</a>
+          <a class="mobile-nav-link" href="#about"><span>02</span>About</a>
         </li>
         <li>
-          <a class="mobile-nav-link" href="#about"><span>03</span>About</a>
+          <a class="mobile-nav-link" href="#works"><span>03</span>Works</a>
         </li>
         <li>
-          <a class="mobile-nav-link" href="#faq"><span>04</span>FAQ</a>
+          <a class="mobile-nav-link" href="#events"><span>04</span>Events</a>
         </li>
         <li>
-          <a class="mobile-nav-link" href="#contact"><span>05</span>見学・入部</a>
+          <a class="mobile-nav-link" href="#faq"><span>05</span>FAQ</a>
+        </li>
+        <li>
+          <a class="mobile-nav-link" href="#contact"><span>06</span>Contact</a>
         </li>
       </ul>
-      <div class="mobile-drawer-footer">
-        <a class="btn btn-primary btn-block" href="#works">Works</a>
-      </div>
     </nav>
   </div>
 
@@ -112,8 +114,7 @@
             SUAC COMPOSING CIRCLE // 静岡文化芸術大学 非公認作曲サークル
           </p>
           <h1 class="hero-title" id="hero-title">
-            大学生VS〆切…<br />
-            <span class="text-gradient">楽曲制作〜MVまで学生の手で。</span>
+            大学生VS〆切…
           </h1>
           <p class="hero-pr">
             <strong>Sound Lab.</strong>
@@ -168,44 +169,7 @@
       </div>
     </section>
 
-    <!-- 2. Events (Directly after Home catchphrase & PR) -->
-    <section class="section section--events section-anchor" id="events" aria-labelledby="events-title">
-      <div class="container">
-        <div class="section-head section-head--split">
-          <div>
-            <p class="section-eyebrow">EVENTS</p>
-            <h2 class="section-title" id="events-title">イベント予定</h2>
-            <p class="section-lead">
-              定例の講評会から春コンピレーション企画、新入生向けの体験会まで。見学だけの参加も大歓迎です。
-            </p>
-          </div>
-          <div class="filter-bar" role="group" aria-label="イベント種別フィルター">
-            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">
-              すべて
-            </button>
-            <button class="filter-btn" type="button" data-filter="welcome" aria-pressed="false">
-              新歓・体験
-            </button>
-            <button class="filter-btn" type="button" data-filter="regular" aria-pressed="false">
-              定例会
-            </button>
-            <button class="filter-btn" type="button" data-filter="production" aria-pressed="false">
-              制作・発表
-            </button>
-          </div>
-        </div>
-
-        <div class="events-grid" id="events-grid" aria-live="polite"></div>
-        <noscript>
-          <p class="events-empty">イベント予定の表示には JavaScript を有効にしてください（最新情報は公式Xでも発信しています）。</p>
-        </noscript>
-        <p class="events-empty" id="events-empty" hidden>
-          該当するイベントは現在ありません。
-        </p>
-      </div>
-    </section>
-
-    <!-- 3. About -->
+    <!-- 2. About -->
     <section class="section section--about section-anchor" id="about" aria-labelledby="about-title">
       <div class="container">
         <div class="section-head">
@@ -432,7 +396,7 @@
       </div>
     </section>
 
-    <!-- 4. Works Teaser (YouTube Embeds from data/tracks.json) -->
+    <!-- 3. Works (YouTube Embeds from data/tracks.json) -->
     <section class="section section--works section-anchor" id="works" aria-labelledby="works-title">
       <div class="container">
         <div class="section-head section-head--split">
@@ -447,10 +411,17 @@
           </div>
           <a class="btn btn-primary" href="works.html">
             全ての作品
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10h12M11 5l5 5-5 5" />
+            </svg>
           </a>
         </div>
 
         <div class="works-grid" id="works-grid" aria-live="polite"></div>
+        <noscript>
+          <p class="events-empty">作品一覧の表示には JavaScript を有効にしてください（最新作品は公式YouTube・ニコニコ動画でも公開中です）。</p>
+        </noscript>
 
         <div class="works-channels" aria-label="公開楽曲チャンネル">
           <p class="works-channels-label">
@@ -459,6 +430,10 @@
           <div class="works-channels-actions">
             <a class="btn btn-primary" href="works.html">
               全ての作品
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5" />
+              </svg>
             </a>
             <a class="btn btn-secondary" href="https://www.youtube.com/@SoundLabSUAC" target="_blank"
               rel="noopener noreferrer">
@@ -480,6 +455,43 @@
             </a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 4. Events -->
+    <section class="section section--events section-anchor" id="events" aria-labelledby="events-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="section-eyebrow">EVENTS</p>
+            <h2 class="section-title" id="events-title">イベント予定</h2>
+            <p class="section-lead">
+              定例の講評会から春コンピレーション企画、新入生向けの体験会まで。見学だけの参加も大歓迎です。
+            </p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="イベント種別フィルター">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">
+              すべて
+            </button>
+            <button class="filter-btn" type="button" data-filter="welcome" aria-pressed="false">
+              新歓・体験
+            </button>
+            <button class="filter-btn" type="button" data-filter="regular" aria-pressed="false">
+              定例会
+            </button>
+            <button class="filter-btn" type="button" data-filter="production" aria-pressed="false">
+              制作・発表
+            </button>
+          </div>
+        </div>
+
+        <div class="events-grid" id="events-grid" aria-live="polite"></div>
+        <noscript>
+          <p class="events-empty">イベント予定の表示には JavaScript を有効にしてください（最新情報は公式Xでも発信しています）。</p>
+        </noscript>
+        <p class="events-empty" id="events-empty" hidden>
+          該当するイベントは現在ありません。
+        </p>
       </div>
     </section>
 
@@ -800,9 +812,9 @@
 
       <nav class="footer-nav" aria-label="フッターナビゲーション">
         <a href="#home">Home</a>
-        <a href="#events">Events</a>
         <a href="#about">About</a>
-        <a href="works.html">Works</a>
+        <a href="#works">Works</a>
+        <a href="#events">Events</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
