@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="静岡文化芸術大学（SUAC）の非公認作曲サークル「Sound Lab.」の専用楽曲再生ページ。SOUND・VISUAL・MOTION の3部門で制作した作品の試聴やトラック一覧をチェックできます。" />
+  <link rel="canonical" href="https://sound-lab-suac.github.io/Soundlab_webpage/works.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sound Lab." />
+  <meta property="og:title" content="制作楽曲・試聴プレイヤー | Sound Lab." />
+  <meta property="og:description"
+    content="SOUND・VISUAL・MOTION の3部門が手掛ける Sound Lab. の楽曲試聴・ディスコグラフィページ。" />
+  <meta property="og:url" content="https://sound-lab-suac.github.io/Soundlab_webpage/works.html" />
+  <meta property="og:image" content="https://sound-lab-suac.github.io/Soundlab_webpage/assets/soundlab-logo.png" />
+  <link rel="icon" type="image/png" href="assets/soundlab-logo.png" />
+  <title>制作楽曲・試聴プレイヤー | Sound Lab.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/works.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#player-main">本文へスキップ</a>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html#home" aria-label="Sound Lab. ホームへ戻る">
+        <span class="brand-logo" aria-hidden="true">
+          <img src="assets/soundlab-logo.webp" alt="" width="39" height="28" />
+        </span>
+        <span class="brand-text">Sound Lab<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html#home">Home</a></li>
+          <li><a class="nav-link" href="index.html#events">Events</a></li>
+          <li><a class="nav-link" href="index.html#about">About</a></li>
+          <li><a class="nav-link is-active" href="works.html" aria-current="page">Works</a></li>
+          <li><a class="nav-link" href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm header-cta" href="index.html#contact">見学・入部</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false"
+          aria-controls="mobile-drawer">
+          <span class="menu-toggle-bar" aria-hidden="true"></span>
+          <span class="menu-toggle-bar" aria-hidden="true"></span>
+          <span class="menu-toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" data-close-drawer></div>
+    <nav class="mobile-drawer-panel" aria-label="モバイルナビゲーション">
+      <div class="mobile-drawer-head">
+        <span class="brand-text">Sound Lab<span class="brand-dot">.</span></span>
+        <button class="drawer-close" type="button" aria-label="メニューを閉じる" data-close-drawer>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="index.html#home"><span>01</span>Home</a></li>
+        <li><a class="mobile-nav-link" href="index.html#events"><span>02</span>Events</a></li>
+        <li><a class="mobile-nav-link" href="index.html#about"><span>03</span>About</a></li>
+        <li><a class="mobile-nav-link" href="works.html" aria-current="page"><span>04</span>Works</a></li>
+        <li><a class="mobile-nav-link" href="index.html#faq"><span>05</span>FAQ</a></li>
+      </ul>
+      <div class="mobile-drawer-footer">
+        <a class="btn btn-primary btn-block" href="index.html#contact">見学・体験を申し込む</a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="player-main">
+    <!-- Page Hero -->
+    <section class="page-hero" aria-labelledby="works-page-title">
+      <div class="hero-glow hero-glow--orange" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--cyan" aria-hidden="true"></div>
+
+      <div class="container">
+        <a class="back-link" href="index.html#works">← トップページへ戻る</a>
+        <div class="page-hero-head">
+          <div>
+            <p class="section-eyebrow">WORKS // MUSIC PLAYER</p>
+            <h1 class="section-title page-hero-title" id="works-page-title">制作楽曲・試聴プレイヤー</h1>
+            <p class="section-lead">
+              Sound Lab. では <strong>SOUND（作曲）・VISUAL（イラスト）・MOTION（動画）</strong> の3部門で作品を生み出しています。再生ボタンを押すと、楽曲ファイルまたは内蔵の Web Audio プレビュー音源を試聴できます。
+            </p>
+          </div>
+          <p class="works-note">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <circle cx="10" cy="10" r="8" />
+              <path d="M10 9v4M10 6.5h.01" />
+            </svg>
+            data/tracks.json で楽曲管理
+          </p>
+        </div>
+
+        <!-- Now Playing Console -->
+        <div class="player-console" id="player-console" aria-label="楽曲再生プレイヤー">
+          <div class="player-cover-col">
+            <div class="player-cover-frame">
+              <img id="player-cover" src="assets/work-01.png" alt="Resonance — Compilation Vol.05 ジャケットアートワーク"
+                width="600" height="600" />
+              <span class="work-cat" id="player-cat">SL-005</span>
+              <span class="player-mode-badge" id="player-mode-badge">READY</span>
+            </div>
+          </div>
+
+          <div class="player-controls-col">
+            <div class="player-top-meta">
+              <span class="player-eyebrow" id="player-state-label">NOW SELECTED // PREVIEW READY</span>
+              <div class="work-tags" id="player-tags">
+                <span class="tag">VOCALOID</span>
+                <span class="tag">Pops</span>
+              </div>
+            </div>
+
+            <h2 class="player-title" id="player-title">Resonance — Compilation Vol.05</h2>
+            <p class="player-desc" id="player-desc">
+              VOCALOIDとポップスを中心に、楽曲制作からイラスト・MV制作まで学生メンバーが手掛けた作品イメージ。透明感のあるメロディと都会的なサウンドです。
+            </p>
+
+            <div class="player-credits" id="player-credits" aria-label="担当部門クレジット"></div>
+
+            <div class="player-visualizer-wrap">
+              <canvas id="player-visualizer" aria-label="再生波形ビジュアライザー" role="img"></canvas>
+            </div>
+
+            <div class="player-scrub-row">
+              <span class="player-time" id="player-current">0:00</span>
+              <input class="player-range" id="player-seek" type="range" min="0" max="12" step="0.1" value="0"
+                aria-label="再生位置" />
+              <span class="player-time" id="player-duration">0:12</span>
+            </div>
+
+            <div class="player-action-bar">
+              <div class="player-transport" role="group" aria-label="再生コントロール">
+                <button class="transport-btn" id="btn-prev" type="button" aria-label="前の曲">
+                  <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <rect x="4" y="4" width="2.2" height="12" rx="1" />
+                    <path d="M15.5 4.2v11.6L7.2 10l8.3-5.8z" />
+                  </svg>
+                </button>
+                <button class="transport-btn transport-btn--primary" id="btn-play" type="button" aria-label="再生">
+                  <svg class="icon-play" viewBox="0 0 20 20" width="22" height="22" fill="currentColor"
+                    aria-hidden="true">
+                    <path d="M6.2 4v12l9.8-6-9.8-6z" />
+                  </svg>
+                  <svg class="icon-pause" viewBox="0 0 20 20" width="22" height="22" fill="currentColor"
+                    aria-hidden="true">
+                    <rect x="5" y="4" width="3.5" height="12" rx="1" />
+                    <rect x="11.5" y="4" width="3.5" height="12" rx="1" />
+                  </svg>
+                </button>
+                <button class="transport-btn" id="btn-next" type="button" aria-label="次の曲">
+                  <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <path d="M4.5 4.2v11.6L12.8 10 4.5 4.2z" />
+                    <rect x="13.8" y="4" width="2.2" height="12" rx="1" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="player-volume-row">
+                <button class="volume-btn" id="btn-mute" type="button" aria-label="ミュート切り替え" aria-pressed="false">
+                  <svg class="icon-vol-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
+                  <svg class="icon-vol-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <line x1="23" y1="9" x2="17" y2="15" />
+                    <line x1="17" y1="9" x2="23" y2="15" />
+                  </svg>
+                </button>
+                <input class="player-range player-range--vol" id="player-volume" type="range" min="0" max="1"
+                  step="0.05" value="0.7" aria-label="音量" />
+              </div>
+
+              <div class="player-ext-links">
+                <a class="btn btn-secondary btn-sm" id="player-youtube" href="https://www.youtube.com/@SoundLabSUAC"
+                  target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+                <a class="btn btn-secondary btn-sm" id="player-niconico" href="https://www.nicovideo.jp/user/146138713"
+                  target="_blank" rel="noopener noreferrer">ニコニコ ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tracklist -->
+    <section class="section section--events" id="tracklist" aria-labelledby="tracklist-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="section-eyebrow">TRACKLIST</p>
+            <h2 class="section-title" id="tracklist-title">トラック一覧</h2>
+            <p class="section-lead">カードをクリックすると上のプレイヤーに読み込み、再生を開始します。</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="ジャンルフィルター">
+            <button class="filter-btn is-active" type="button" data-genre="all" aria-pressed="true">すべて</button>
+            <button class="filter-btn" type="button" data-genre="vocaloid" aria-pressed="false">VOCALOID</button>
+            <button class="filter-btn" type="button" data-genre="rock" aria-pressed="false">Rock</button>
+            <button class="filter-btn" type="button" data-genre="pops" aria-pressed="false">Pops</button>
+          </div>
+        </div>
+
+        <div class="tracklist-grid" id="tracklist-grid" aria-live="polite"></div>
+        <p class="events-empty" id="tracklist-empty" hidden>該当するトラックは現在ありません。</p>
+
+        <div class="works-channels" aria-label="公開楽曲チャンネル">
+          <p class="works-channels-label">実際の制作楽曲・MVは公式チャンネルでも公開しています！</p>
+          <div class="works-channels-actions">
+            <a class="btn btn-primary" href="https://www.youtube.com/@SoundLabSUAC" target="_blank"
+              rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M21.58 7.19a2.51 2.51 0 0 0-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42a2.51 2.51 0 0 0-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81a2.51 2.51 0 0 0 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42a2.51 2.51 0 0 0 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z" />
+              </svg>
+              YouTubeで聴く (@SoundLabSUAC)
+            </a>
+            <a class="btn btn-secondary" href="https://www.nicovideo.jp/user/146138713" target="_blank"
+              rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="7" width="18" height="13" rx="2.5" />
+                <path d="M8.5 3.5L12 7l3.5-3.5" />
+                <path d="M8 20v1.5M16 20v1.5" />
+              </svg>
+              ニコニコ動画で見る
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <a class="brand" href="index.html#home" aria-label="Sound Lab. トップへ戻る">
+          <span class="brand-logo" aria-hidden="true">
+            <img src="assets/soundlab-logo.webp" alt="" width="39" height="28" />
+          </span>
+          <span class="brand-text">Sound Lab<span class="brand-dot">.</span></span>
+        </a>
+        <p class="footer-tagline">
+          大学生VS〆切…！！！<br />静岡文化芸術大学 非公認作曲サークル Sound Lab.
+        </p>
+        <div class="footer-sns" aria-label="公式SNSリンク">
+          <a href="https://x.com/suac_sound_lab?s=11" target="_blank" rel="noopener noreferrer"
+            aria-label="X (旧Twitter)">X</a>
+          <a href="https://www.youtube.com/@SoundLabSUAC" target="_blank" rel="noopener noreferrer"
+            aria-label="YouTube">YouTube</a>
+          <a href="https://www.nicovideo.jp/user/146138713" target="_blank" rel="noopener noreferrer"
+            aria-label="ニコニコ動画">ニコニコ動画</a>
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#events">Events</a>
+        <a href="index.html#about">About</a>
+        <a href="works.html">Works</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Sound Lab. All Rights Reserved.</p>
+        <button class="back-to-top-inline" type="button" data-scroll-top>
+          PAGE TOP ↑
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="ページトップへ戻る" data-scroll-top>
+    <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 16V4M5 9l5-5 5 5" />
+    </svg>
+  </button>
+</body>
+
+</html>

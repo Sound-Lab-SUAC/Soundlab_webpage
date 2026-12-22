@@ -1,11 +1,79 @@
 /* ==========================================================================
-   Sound Lab. — Interactive Scripts
+   Sound Lab. — Top Page Scripts (index.html)
+   Loads events dynamically from data/events.json
    ========================================================================== */
 
 (() => {
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const FALLBACK_EVENTS = [
+    {
+      id: 'event-fanzine-first',
+      date: '2027.02.22',
+      time: 'Mon · 詳細はXにて告知',
+      category: 'production',
+      categoryLabel: '制作・発表',
+      tagStyle: 'purple',
+      status: '初参加・出展',
+      statusType: 'recruiting',
+      title: '即売会イベント 初出展＆楽曲・グッズ頒布',
+      description: '「大学生VS〆切…！！！」の勢いで初参加！VOCALOID・ロック・ポップス楽曲と、NFCキーホルダーなどオリジナル楽曲グッズを頒布します。楽曲制作〜MVまで学生が手掛けた作品をぜひご覧ください。',
+      place: 'イベント会場（詳細はXにて告知）',
+      linkText: 'Xで最新情報を見る →',
+      linkUrl: 'https://x.com/suac_sound_lab?s=11',
+      external: true,
+    },
+    {
+      id: 'event-review-session',
+      date: '2027.01.18',
+      time: 'Mon · 18:00–20:00',
+      category: 'regular',
+      categoryLabel: '定例会',
+      tagStyle: 'cyan',
+      status: '予定',
+      statusType: 'planned',
+      title: '制作曲・MV 講評会＆試聴セッション',
+      description: '制作途中のデモ音源やMVを持ち寄って、アレンジ・ミックス・映像演出のアイデアを共有します。聴くだけの見学参加も歓迎です。不定期でワンドロ制作会も開催します。',
+      place: '静岡文化芸術大学 学内 オンライン',
+      linkText: '',
+      linkUrl: '',
+      external: false,
+    },
+    {
+      id: 'event-welcome-dtm',
+      date: '2027.04.10',
+      time: 'Sat · 13:00–16:00',
+      category: 'welcome',
+      categoryLabel: '新歓・体験',
+      tagStyle: 'orange',
+      status: '受付中',
+      statusType: 'open',
+      title: '新入生歓迎 DTMはじめて体験会',
+      description: '作曲やVOCALOID・バンドサウンド打ち込みの基礎を先輩メンバーと一緒に体験。音楽経験ゼロ・見学のみでも気軽に参加できます。',
+      place: '静岡文化芸術大学 学内（詳細はSNSにて案内）',
+      linkText: '申し込む →',
+      linkUrl: '#contact',
+      external: false,
+    },
+    {
+      id: 'event-welcome-listening',
+      date: '2027.04.24',
+      time: 'Sat · 17:00–19:30',
+      category: 'welcome',
+      categoryLabel: '新歓・体験',
+      tagStyle: 'orange',
+      status: '受付中',
+      statusType: 'open',
+      title: 'Sound Lab. 新歓リスニング＆交流会',
+      description: 'メンバーが手掛けたオリジナル楽曲やMVを上映しながら、好きなアーティストや制作環境について語り合うカジュアルな交流会です。イラスト・動画担当希望の方も歓迎。',
+      place: '静岡文化芸術大学 学内 ／ Discord',
+      linkText: '申し込む →',
+      linkUrl: '#contact',
+      external: false,
+    },
+  ];
 
   /* ------------------------------------------------------------------------
      1. Sticky Header & Back-to-Top Visibility
@@ -15,12 +83,8 @@
 
   const updateScrollUI = () => {
     const y = window.scrollY || window.pageYOffset;
-    if (header) {
-      header.classList.toggle('is-scrolled', y > 16);
-    }
-    if (backToTopBtn) {
-      backToTopBtn.classList.toggle('is-visible', y > 420);
-    }
+    if (header) header.classList.toggle('is-scrolled', y > 16);
+    if (backToTopBtn) backToTopBtn.classList.toggle('is-visible', y > 420);
   };
 
   window.addEventListener('scroll', updateScrollUI, { passive: true });
@@ -44,8 +108,9 @@
   if ('IntersectionObserver' in window && navLinks.length && observedSections.length) {
     const setActiveNav = (id) => {
       navLinks.forEach((link) => {
-        const isMatch = link.getAttribute('href') === `#${id}`;
-        link.classList.toggle('is-active', isMatch);
+        const href = link.getAttribute('href');
+        if (!href || !href.startsWith('#')) return;
+        link.classList.toggle('is-active', href === `#${id}`);
       });
     };
 
@@ -82,8 +147,7 @@
     document.body.classList.toggle('drawer-open', open);
 
     if (open) {
-      const closeBtn = mobileDrawer.querySelector('.drawer-close');
-      closeBtn?.focus();
+      mobileDrawer.querySelector('.drawer-close')?.focus();
     } else {
       menuToggle.focus();
     }
@@ -91,8 +155,7 @@
 
   if (menuToggle && mobileDrawer) {
     menuToggle.addEventListener('click', () => {
-      const isOpen = mobileDrawer.classList.contains('is-open');
-      setDrawerState(!isOpen);
+      setDrawerState(!mobileDrawer.classList.contains('is-open'));
     });
 
     mobileDrawer.querySelectorAll('[data-close-drawer]').forEach((el) => {
@@ -167,11 +230,8 @@
             Math.sin(x * wave.freq + t * wave.speed + idx) * 0.72 +
             Math.sin(x * wave.freq * 1.9 - t * wave.speed * 0.6) * 0.28;
           const y = midY + harmonic * wave.amp * (0.28 + 0.72 * envelope);
-          if (x === 0) {
-            ctx.moveTo(x, y);
-          } else {
-            ctx.lineTo(x, y);
-          }
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
         }
         ctx.stroke();
       });
@@ -216,341 +276,145 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Events Category Filter
+     5. Dynamic Events Loader (data/events.json) & Category Filter
      ------------------------------------------------------------------------ */
-  const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
-  const eventCards = Array.from(document.querySelectorAll('.event-card'));
+  const eventsGrid = document.getElementById('events-grid');
   const eventsEmpty = document.getElementById('events-empty');
+  const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+  let allEvents = [];
+  let activeEventFilter = 'all';
 
-  if (filterButtons.length && eventCards.length) {
+  const createPinIcon = () => {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 20 20');
+    svg.setAttribute('width', '16');
+    svg.setAttribute('height', '16');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.8');
+    svg.setAttribute('aria-hidden', 'true');
+
+    const path = document.createElementNS(svgNS, 'path');
+    path.setAttribute('d', 'M10 18s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z');
+    const circle = document.createElementNS(svgNS, 'circle');
+    circle.setAttribute('cx', '10');
+    circle.setAttribute('cy', '8');
+    circle.setAttribute('r', '2');
+
+    svg.append(path, circle);
+    return svg;
+  };
+
+  const renderEvents = () => {
+    if (!eventsGrid) return;
+    eventsGrid.textContent = '';
+
+    const visibleEvents = allEvents.filter(
+      (ev) => activeEventFilter === 'all' || ev.category === activeEventFilter
+    );
+
+    if (eventsEmpty) {
+      eventsEmpty.hidden = visibleEvents.length > 0;
+    }
+
+    visibleEvents.forEach((ev) => {
+      const card = document.createElement('article');
+      card.className = 'event-card';
+      card.dataset.category = ev.category || '';
+
+      const top = document.createElement('div');
+      top.className = 'event-card-top';
+
+      const dateBox = document.createElement('div');
+      dateBox.className = 'event-date';
+      const dateMain = document.createElement('span');
+      dateMain.className = 'event-date-main';
+      dateMain.textContent = ev.date || '';
+      const dateSub = document.createElement('span');
+      dateSub.className = 'event-date-sub';
+      dateSub.textContent = ev.time || '';
+      dateBox.append(dateMain, dateSub);
+
+      const status = document.createElement('span');
+      const allowedStatus = ['recruiting', 'planned', 'open'];
+      const st = allowedStatus.includes(ev.statusType) ? ev.statusType : 'planned';
+      status.className = `status-badge status-badge--${st}`;
+      status.textContent = ev.status || '';
+      top.append(dateBox, status);
+
+      const tagsWrap = document.createElement('div');
+      tagsWrap.className = 'event-tags';
+      const tag = document.createElement('span');
+      const allowedTags = ['purple', 'cyan', 'orange'];
+      const ts = allowedTags.includes(ev.tagStyle) ? ev.tagStyle : 'orange';
+      tag.className = `tag tag--${ts}`;
+      tag.textContent = ev.categoryLabel || '';
+      tagsWrap.appendChild(tag);
+
+      const title = document.createElement('h3');
+      title.className = 'event-title';
+      title.textContent = ev.title || '';
+
+      const desc = document.createElement('p');
+      desc.className = 'event-desc';
+      desc.textContent = ev.description || '';
+
+      const footer = document.createElement('div');
+      footer.className = 'event-footer';
+      const place = document.createElement('span');
+      place.className = 'event-place';
+      place.append(createPinIcon(), document.createTextNode(ev.place || ''));
+      footer.appendChild(place);
+
+      if (ev.linkUrl && ev.linkText) {
+        const link = document.createElement('a');
+        link.className = 'event-link';
+        link.href = ev.linkUrl;
+        link.textContent = ev.linkText;
+        if (ev.external) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+        footer.appendChild(link);
+      }
+
+      card.append(top, tagsWrap, title, desc, footer);
+      eventsGrid.appendChild(card);
+    });
+  };
+
+  const loadEvents = async () => {
+    if (!eventsGrid) return;
+    try {
+      const res = await fetch('data/events.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      allEvents = Array.isArray(data) ? data : FALLBACK_EVENTS;
+    } catch {
+      allEvents = FALLBACK_EVENTS;
+    }
+    renderEvents();
+  };
+
+  if (filterButtons.length && eventsGrid) {
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const selected = btn.dataset.filter || 'all';
-
+        activeEventFilter = btn.dataset.filter || 'all';
         filterButtons.forEach((b) => {
           const active = b === btn;
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-pressed', String(active));
         });
-
-        let visibleCount = 0;
-        eventCards.forEach((card) => {
-          const matches = selected === 'all' || card.dataset.category === selected;
-          card.classList.toggle('is-hidden', !matches);
-          if (matches) visibleCount += 1;
-        });
-
-        if (eventsEmpty) {
-          eventsEmpty.hidden = visibleCount > 0;
-        }
+        renderEvents();
       });
     });
   }
 
-  /* ------------------------------------------------------------------------
-     6. Web Audio API Synthesizer Preview Player (3 Distinct 12s Loops)
-     ------------------------------------------------------------------------ */
-  const DURATION_SEC = 12;
-  let audioCtx = null;
-  let currentTrackId = null;
-  let playbackTimerId = null;
-  let progressRafId = null;
-  let activeNodes = [];
-  let playStartedAt = 0;
-
-  const formatTime = (sec) => {
-    const clamped = Math.max(0, Math.min(DURATION_SEC, Math.floor(sec)));
-    const m = Math.floor(clamped / 60);
-    const s = clamped % 60;
-    return `${m}:${String(s).padStart(2, '0')}`;
-  };
-
-  const getPlayerElements = (trackId) => ({
-    card: document.querySelector(`.work-card[data-track-id="${trackId}"]`),
-    btn: document.querySelector(`[data-play-btn="${trackId}"]`),
-    bar: document.querySelector(`[data-bar="${trackId}"]`),
-    barWrap: document.querySelector(`[data-bar-wrap="${trackId}"]`),
-    time: document.querySelector(`[data-time="${trackId}"]`),
-    status: document.querySelector(`[data-status="${trackId}"]`),
-  });
-
-  const resetPlayerUI = (trackId) => {
-    const el = getPlayerElements(trackId);
-    if (!el.card) return;
-    el.card.classList.remove('is-playing');
-    if (el.bar) el.bar.style.width = '0%';
-    if (el.barWrap) el.barWrap.setAttribute('aria-valuenow', '0');
-    if (el.time) el.time.textContent = `0:00 / 0:${DURATION_SEC}`;
-    if (el.status) el.status.textContent = 'PREVIEW READY';
-    if (el.btn) {
-      const title = el.card.querySelector('.work-title')?.textContent?.trim() || '楽曲';
-      el.btn.setAttribute('aria-label', `${title} をプレビュー再生`);
-    }
-  };
-
-  const stopCurrentTrack = () => {
-    if (playbackTimerId !== null) {
-      window.clearTimeout(playbackTimerId);
-      playbackTimerId = null;
-    }
-    if (progressRafId !== null) {
-      window.cancelAnimationFrame(progressRafId);
-      progressRafId = null;
-    }
-    activeNodes.forEach((node) => {
-      try {
-        if (typeof node.stop === 'function') node.stop();
-        if (typeof node.disconnect === 'function') node.disconnect();
-      } catch {
-        // Ignore already-stopped nodes
-      }
-    });
-    activeNodes = [];
-
-    if (currentTrackId !== null) {
-      resetPlayerUI(currentTrackId);
-      currentTrackId = null;
-    }
-  };
-
-  const ensureAudioContext = () => {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return null;
-    if (!audioCtx) {
-      audioCtx = new AudioCtx();
-    }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
-    }
-    return audioCtx;
-  };
-
-  const scheduleTone = (ctx, master, opts) => {
-    const {
-      freq,
-      type = 'sine',
-      startTime,
-      duration,
-      gainPeak = 0.08,
-      attack = 0.02,
-      release = 0.2,
-      filterFreq = 2600,
-    } = opts;
-
-    const osc = ctx.createOscillator();
-    const filter = ctx.createBiquadFilter();
-    const gain = ctx.createGain();
-
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, startTime);
-
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(filterFreq, startTime);
-
-    gain.gain.setValueAtTime(0.0001, startTime);
-    gain.gain.linearRampToValueAtTime(gainPeak, startTime + attack);
-    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + Math.max(duration, attack + 0.04) + release);
-
-    osc.connect(filter);
-    filter.connect(gain);
-    gain.connect(master);
-
-    osc.start(startTime);
-    osc.stop(startTime + duration + release + 0.05);
-    activeNodes.push(osc, filter, gain);
-  };
-
-  // Track 0: Warm Synth-Pop E-Piano Chords + Gentle Pulse
-  const synthTrack0 = (ctx, master, t0) => {
-    const chords = [
-      [261.63, 329.63, 392.0, 493.88], // Cmaj7
-      [220.0, 261.63, 329.63, 392.0],  // Am7
-      [174.61, 220.0, 261.63, 329.63], // Fmaj7
-      [196.0, 246.94, 293.66, 392.0],  // G
-    ];
-    chords.forEach((chord, i) => {
-      const start = t0 + i * 3;
-      chord.forEach((freq) => {
-        scheduleTone(ctx, master, {
-          freq,
-          type: 'triangle',
-          startTime: start,
-          duration: 2.5,
-          gainPeak: 0.06,
-          attack: 0.06,
-          release: 0.45,
-          filterFreq: 1800,
-        });
-      });
-      // Soft bass pulse
-      for (let b = 0; b < 4; b += 1) {
-        scheduleTone(ctx, master, {
-          freq: chord[0] / 2,
-          type: 'sine',
-          startTime: start + b * 0.75,
-          duration: 0.35,
-          gainPeak: 0.14,
-          attack: 0.015,
-          release: 0.25,
-          filterFreq: 420,
-        });
-      }
-      // Sparkle top melody
-      scheduleTone(ctx, master, {
-        freq: chord[3] * 2,
-        type: 'sine',
-        startTime: start + 1.125,
-        duration: 0.75,
-        gainPeak: 0.032,
-        attack: 0.02,
-        release: 0.5,
-        filterFreq: 3200,
-      });
-    });
-  };
-
-  // Track 1: Upbeat Synthwave Arpeggio + Bassline
-  const synthTrack1 = (ctx, master, t0) => {
-    const progressions = [
-      { bass: 110.0, arp: [220.0, 261.63, 329.63, 440.0] }, // Am
-      { bass: 87.31, arp: [174.61, 220.0, 261.63, 349.23] }, // F
-      { bass: 130.81, arp: [261.63, 329.63, 392.0, 523.25] }, // C
-      { bass: 98.0, arp: [196.0, 246.94, 293.66, 392.0] }, // G
-    ];
-    progressions.forEach((bar, i) => {
-      const start = t0 + i * 3;
-      // Driving bass eighth notes
-      for (let b = 0; b < 8; b += 1) {
-        scheduleTone(ctx, master, {
-          freq: bar.bass,
-          type: 'sawtooth',
-          startTime: start + b * 0.375,
-          duration: 0.2,
-          gainPeak: 0.065,
-          attack: 0.01,
-          release: 0.14,
-          filterFreq: 640,
-        });
-      }
-      // Rising synthwave arpeggio
-      for (let s = 0; s < 12; s += 1) {
-        const note = bar.arp[s % bar.arp.length];
-        scheduleTone(ctx, master, {
-          freq: note * (s >= 8 ? 2 : 1),
-          type: 'sawtooth',
-          startTime: start + s * 0.25,
-          duration: 0.16,
-          gainPeak: 0.036,
-          attack: 0.01,
-          release: 0.18,
-          filterFreq: 2100,
-        });
-      }
-    });
-  };
-
-  // Track 2: Mellow Lo-Fi Seventh Chords (Warm Low-Pass)
-  const synthTrack2 = (ctx, master, t0) => {
-    const lofiChords = [
-      [146.83, 261.63, 329.63, 349.23], // Dm9 feel
-      [196.0, 246.94, 293.66, 349.23],  // G7
-      [130.81, 246.94, 293.66, 329.63], // Cmaj9 feel
-      [164.81, 220.0, 261.63, 329.63],  // Am7/E
-    ];
-    lofiChords.forEach((chord, i) => {
-      const start = t0 + i * 3;
-      // Slightly swung chord strum
-      chord.forEach((freq, idx) => {
-        scheduleTone(ctx, master, {
-          freq: freq * (1 + (idx % 2 === 0 ? -0.002 : 0.002)),
-          type: 'triangle',
-          startTime: start + idx * 0.035,
-          duration: 2.35,
-          gainPeak: 0.075,
-          attack: 0.08,
-          release: 0.55,
-          filterFreq: 900,
-        });
-      });
-      // Soft second chord pulse
-      chord.slice(1).forEach((freq) => {
-        scheduleTone(ctx, master, {
-          freq,
-          type: 'sine',
-          startTime: start + 1.65,
-          duration: 0.9,
-          gainPeak: 0.045,
-          attack: 0.05,
-          release: 0.4,
-          filterFreq: 780,
-        });
-      });
-    });
-  };
-
-  const playTrack = (trackId) => {
-    if (currentTrackId === trackId) {
-      stopCurrentTrack();
-      return;
-    }
-
-    stopCurrentTrack();
-
-    const ctx = ensureAudioContext();
-    if (!ctx) return;
-
-    const el = getPlayerElements(trackId);
-    if (!el.card) return;
-
-    currentTrackId = trackId;
-    playStartedAt = performance.now();
-
-    el.card.classList.add('is-playing');
-    if (el.status) el.status.textContent = 'PLAYING PREVIEW';
-    if (el.btn) {
-      const title = el.card.querySelector('.work-title')?.textContent?.trim() || '楽曲';
-      el.btn.setAttribute('aria-label', `${title} のプレビュー再生を停止`);
-    }
-
-    const master = ctx.createGain();
-    master.gain.setValueAtTime(0.65, ctx.currentTime);
-    master.connect(ctx.destination);
-    activeNodes.push(master);
-
-    const t0 = ctx.currentTime + 0.04;
-    if (trackId === '0') synthTrack0(ctx, master, t0);
-    if (trackId === '1') synthTrack1(ctx, master, t0);
-    if (trackId === '2') synthTrack2(ctx, master, t0);
-
-    const tickProgress = () => {
-      if (currentTrackId !== trackId) return;
-      const elapsed = (performance.now() - playStartedAt) / 1000;
-      const pct = Math.min(100, (elapsed / DURATION_SEC) * 100);
-      if (el.bar) el.bar.style.width = `${pct.toFixed(1)}%`;
-      if (el.barWrap) el.barWrap.setAttribute('aria-valuenow', String(Math.min(DURATION_SEC, Math.floor(elapsed))));
-      if (el.time) el.time.textContent = `${formatTime(elapsed)} / 0:${DURATION_SEC}`;
-
-      if (elapsed < DURATION_SEC) {
-        progressRafId = window.requestAnimationFrame(tickProgress);
-      }
-    };
-
-    progressRafId = window.requestAnimationFrame(tickProgress);
-    playbackTimerId = window.setTimeout(() => {
-      if (currentTrackId === trackId) {
-        stopCurrentTrack();
-      }
-    }, DURATION_SEC * 1000 + 80);
-  };
-
-  document.querySelectorAll('[data-play-btn]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      playTrack(btn.dataset.playBtn);
-    });
-  });
+  loadEvents();
 
   /* ------------------------------------------------------------------------
-     7. FAQ Accordion
+     6. FAQ Accordion
      ------------------------------------------------------------------------ */
   document.querySelectorAll('.faq-trigger').forEach((trigger) => {
     trigger.addEventListener('click', () => {
@@ -560,7 +424,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     8. Contact Form Validation & Simulated Submit
+     7. Contact Form Validation & Simulated Submit
      ------------------------------------------------------------------------ */
   const contactForm = document.getElementById('contact-form');
   const formFeedback = document.getElementById('form-feedback');
@@ -631,7 +495,14 @@
       }
 
       const senderName = fields.name.input.value.trim();
-      formFeedback.textContent = `${senderName} 様、お問い合わせを受け付けました（デモ送信完了）。通常2〜3日以内に担当者よりご連絡いたします。`;
+      const selectedDivisions = Array.from(
+        contactForm.querySelectorAll('input[name="divisions"]:checked')
+      ).map((el) => el.value);
+      const divNote = selectedDivisions.length
+        ? `（希望部門：${selectedDivisions.join('・')}）`
+        : '';
+
+      formFeedback.textContent = `${senderName} 様${divNote}、お問い合わせを受け付けました（デモ送信完了）。通常2〜3日以内に担当者よりご連絡いたします。`;
       formFeedback.hidden = false;
       contactForm.reset();
 

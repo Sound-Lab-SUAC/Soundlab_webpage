@@ -1,0 +1,59 @@
+[
+  {
+    "id": "0",
+    "catalogId": "SL-005",
+    "title": "Resonance — Compilation Vol.05",
+    "genreCategory": "vocaloid",
+    "tags": ["VOCALOID", "Pops"],
+    "description": "VOCALOIDとポップスを中心に、楽曲制作からイラスト・MV制作まで学生メンバーが手掛けた作品イメージ。透明感のあるメロディと都会的なサウンドです。",
+    "cover": "assets/work-01.png",
+    "credits": {
+      "sound": "SOUND部門（作曲・調声・Mix）",
+      "visual": "VISUAL部門（ジャケット・ロゴ）",
+      "motion": "MOTION部門（リリックMV）"
+    },
+    "durationSec": 12,
+    "audioUrl": "",
+    "synthPreset": 0,
+    "youtubeUrl": "https://www.youtube.com/@SoundLabSUAC",
+    "niconicoUrl": "https://www.nicovideo.jp/user/146138713"
+  },
+  {
+    "id": "1",
+    "catalogId": "SL-004",
+    "title": "Neon Horizon EP",
+    "genreCategory": "rock",
+    "tags": ["Rock", "Synth"],
+    "description": "疾走感のあるアルペジオとロックなエネルギーが交差するサウンドイメージ。MVの映像演出やモーショングラフィックスまで学生が一貫して制作しています。",
+    "cover": "assets/work-02.png",
+    "credits": {
+      "sound": "SOUND部門（バンド・シンセ編曲）",
+      "visual": "VISUAL部門（アートワーク・背景）",
+      "motion": "MOTION部門（映像編集・演出）"
+    },
+    "durationSec": 12,
+    "audioUrl": "",
+    "synthPreset": 1,
+    "youtubeUrl": "https://www.youtube.com/@SoundLabSUAC",
+    "niconicoUrl": "https://www.nicovideo.jp/user/146138713"
+  },
+  {
+    "id": "2",
+    "catalogId": "SL-003",
+    "title": "After Hours — Lo-Fi Sessions",
+    "genreCategory": "pops",
+    "tags": ["Pops", "NFC Goods"],
+    "description": "NFCキーホルダーなど楽曲グッズとして手元に置いて聴きたくなる、あたたかなコード感とメロウなポップスサウンドのイメージです。",
+    "cover": "assets/work-03.png",
+    "credits": {
+      "sound": "SOUND部門（トラックメイク・音響）",
+      "visual": "VISUAL部門（NFCグッズ・グラフィック）",
+      "motion": "MOTION部門（ティザー動画）"
+    },
+    "durationSec": 12,
+    "audioUrl": "",
+    "synthPreset": 2,
+    "youtubeUrl": "https://www.youtube.com/@SoundLabSUAC",
+    "niconicoUrl": "https://www.nicovideo.jp/user/146138713"
+  }
+]
