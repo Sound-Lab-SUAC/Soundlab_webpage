@@ -30,9 +30,9 @@
   --font-body: "Noto Sans JP", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
   --radius-pill: 999px;
 
   --header-height: 74px;
@@ -208,6 +208,23 @@ button {
 
 .section-head--center .section-lead {
   margin-inline: auto;
+  text-align-last: center;
+}
+
+.hero-pr,
+.section-lead,
+.event-desc,
+.activity-desc,
+.division-desc,
+.divisions-callout p,
+.overview-row dd,
+.work-desc,
+.faq-panel-inner p,
+.onboarding-step p,
+.yt-desc,
+.form-disclaimer {
+  text-align: justify;
+  text-justify: inter-ideograph;
 }
 
 /* Buttons */
@@ -393,7 +410,7 @@ button {
   height: 44px;
   padding: 0;
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
+  border-radius: 10px;
   background: var(--surface);
 }
 
@@ -468,7 +485,7 @@ button {
   width: 44px;
   height: 44px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border-radius: 10px;
   background: var(--bg-elevated);
   color: var(--text);
 }
@@ -547,13 +564,17 @@ button {
   align-items: center;
 }
 
+.hero-visual {
+  order: -1;
+}
+
 .eyebrow-badge {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   margin: 0 0 20px;
   padding: 7px 14px;
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   border: 1px solid var(--border-strong);
   background: var(--bg-elevated);
   font-family: var(--font-mono);
@@ -561,27 +582,6 @@ button {
   font-weight: 500;
   letter-spacing: 0.08em;
   color: var(--text-secondary);
-}
-
-.status-pulse {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 0 rgba(29, 99, 237, 0.5);
-  animation: pulseDot 2.2s infinite;
-}
-
-@keyframes pulseDot {
-  0% {
-    box-shadow: 0 0 0 0 rgba(29, 99, 237, 0.5);
-  }
-  70% {
-    box-shadow: 0 0 0 9px rgba(29, 99, 237, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(29, 99, 237, 0);
-  }
 }
 
 .hero-title {
@@ -622,7 +622,7 @@ button {
 
 .meta-pill {
   padding: 5px 11px;
-  border-radius: 6px;
+  border-radius: 0;
   border: 1px solid var(--border-strong);
   background: var(--bg-elevated);
   font-family: var(--font-mono);
@@ -663,7 +663,7 @@ button {
   align-items: center;
   gap: 7px;
   padding: 5px 10px;
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   border: 1px solid var(--border);
   background: var(--bg-elevated);
   font-family: var(--font-mono);
@@ -813,7 +813,7 @@ button {
   display: inline-flex;
   align-items: center;
   padding: 4px 10px;
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   font-size: 0.72rem;
   font-weight: 700;
   white-space: nowrap;
@@ -845,7 +845,7 @@ button {
   display: inline-flex;
   align-items: center;
   padding: 3px 10px;
-  border-radius: 6px;
+  border-radius: 0;
   border: 1px solid var(--border);
   background: var(--bg-elevated);
   font-size: 0.74rem;
@@ -986,7 +986,7 @@ button {
   width: 48px;
   height: 48px;
   margin-bottom: 18px;
-  border-radius: 12px;
+  border-radius: 0;
   background: var(--accent-soft);
   color: var(--accent);
 }
@@ -1063,7 +1063,7 @@ button {
   gap: 7px;
   margin: 0;
   padding: 8px 14px;
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   border: 1px solid rgba(29, 99, 237, 0.24);
   background: var(--surface);
   font-size: 0.82rem;
@@ -1108,7 +1108,7 @@ button {
   top: 12px;
   left: 12px;
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: 0;
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--border);
   backdrop-filter: blur(8px);
@@ -1332,7 +1332,7 @@ button {
   flex-shrink: 0;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: 0;
   background: var(--accent-soft);
   color: var(--accent);
   font-family: var(--font-mono);
@@ -1670,7 +1670,7 @@ button {
   display: inline-flex;
   align-items: center;
   padding: 4px 11px;
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   background: var(--accent);
   color: #ffffff;
   font-size: 0.72rem;
@@ -1734,7 +1734,7 @@ button {
   justify-content: center;
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: 0;
   background: var(--accent-soft);
   color: var(--accent);
 }
@@ -1751,7 +1751,7 @@ button {
 
 .division-badge {
   padding: 4px 11px;
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
@@ -1963,7 +1963,7 @@ button {
 
 .sidebar-count {
   padding: 3px 10px;
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   border: 1px solid var(--border);
   background: var(--bg-elevated);
   font-family: var(--font-mono);
@@ -2270,7 +2270,7 @@ button {
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   background: rgba(15, 30, 58, 0.84);
   border: 1px solid rgba(255, 255, 255, 0.28);
   font-family: var(--font-mono);
@@ -2330,7 +2330,7 @@ button {
 .track-card-cover {
   width: 72px;
   aspect-ratio: 16 / 9;
-  border-radius: 7px;
+  border-radius: 0;
   overflow: hidden;
   background: #e8f1ff;
   flex-shrink: 0;
@@ -2464,6 +2464,10 @@ button {
 
   .hero-layout {
     grid-template-columns: 1.05fr 1fr;
+  }
+
+  .hero-visual {
+    order: 0;
   }
 
   .contact-grid {
