@@ -12,9 +12,7 @@
       "visual": "VISUAL部門（ジャケット・ロゴ）",
       "motion": "MOTION部門（リリックMV）"
     },
-    "durationSec": 12,
-    "audioUrl": "",
-    "synthPreset": 0,
+    "youtubeId": "",
     "youtubeUrl": "https://www.youtube.com/@SoundLabSUAC",
     "niconicoUrl": "https://www.nicovideo.jp/user/146138713"
   },
@@ -31,9 +29,7 @@
       "visual": "VISUAL部門（アートワーク・背景）",
       "motion": "MOTION部門（映像編集・演出）"
     },
-    "durationSec": 12,
-    "audioUrl": "",
-    "synthPreset": 1,
+    "youtubeId": "",
     "youtubeUrl": "https://www.youtube.com/@SoundLabSUAC",
     "niconicoUrl": "https://www.nicovideo.jp/user/146138713"
   },
@@ -50,9 +46,7 @@
       "visual": "VISUAL部門（NFCグッズ・グラフィック）",
       "motion": "MOTION部門（ティザー動画）"
     },
-    "durationSec": 12,
-    "audioUrl": "",
-    "synthPreset": 2,
+    "youtubeId": "",
     "youtubeUrl": "https://www.youtube.com/@SoundLabSUAC",
     "niconicoUrl": "https://www.nicovideo.jp/user/146138713"
   }

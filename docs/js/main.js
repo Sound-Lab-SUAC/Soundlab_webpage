@@ -414,6 +414,149 @@
   loadEvents();
 
   /* ------------------------------------------------------------------------
+     5b. Dynamic Works Loader (data/tracks.json — YouTube Embeds)
+     ------------------------------------------------------------------------ */
+  const worksGrid = document.getElementById('works-grid');
+
+  const FALLBACK_TRACKS = [
+    {
+      id: '0',
+      catalogId: 'SL-005',
+      title: 'Resonance — Compilation Vol.05',
+      genreCategory: 'vocaloid',
+      tags: ['VOCALOID', 'Pops'],
+      description: 'VOCALOIDとポップスを中心に、楽曲制作からイラスト・MV制作まで学生メンバーが手掛けた作品イメージ。',
+      cover: 'assets/work-01.png',
+      youtubeId: '',
+      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
+    },
+    {
+      id: '1',
+      catalogId: 'SL-004',
+      title: 'Neon Horizon EP',
+      genreCategory: 'rock',
+      tags: ['Rock', 'Synth'],
+      description: '疾走感のあるアルペジオとロックなエネルギーが交差するサウンドイメージ。MV演出まで学生が一貫制作。',
+      cover: 'assets/work-02.png',
+      youtubeId: '',
+      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
+    },
+    {
+      id: '2',
+      catalogId: 'SL-003',
+      title: 'After Hours — Lo-Fi Sessions',
+      genreCategory: 'pops',
+      tags: ['Pops', 'NFC Goods'],
+      description: 'NFCキーホルダーなど楽曲グッズとして手元に置いて聴きたくなる、あたたかなコード感のポップス。',
+      cover: 'assets/work-03.png',
+      youtubeId: '',
+      youtubeUrl: 'https://www.youtube.com/@SoundLabSUAC',
+    },
+  ];
+
+  const extractYouTubeId = (value) => {
+    if (!value) return '';
+    const trimmed = String(value).trim();
+    if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+    const match = trimmed.match(
+      /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/
+    );
+    return match ? match[1] : '';
+  };
+
+  const renderWorks = (items) => {
+    if (!worksGrid) return;
+    worksGrid.textContent = '';
+
+    items.slice(0, 3).forEach((track) => {
+      const videoId = extractYouTubeId(track.youtubeId) || extractYouTubeId(track.youtubeUrl);
+
+      const card = document.createElement('article');
+      card.className = 'work-card';
+
+      const media = document.createElement('div');
+      media.className = 'work-media-16x9';
+
+      if (videoId) {
+        const iframe = document.createElement('iframe');
+        iframe.className = 'yt-embed-iframe';
+        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
+        iframe.title = `${track.title} — YouTube`;
+        iframe.allow =
+          'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        iframe.loading = 'lazy';
+        media.appendChild(iframe);
+      } else {
+        const thumbLink = document.createElement('a');
+        thumbLink.className = 'yt-thumb-link';
+        thumbLink.href = `works.html?track=${encodeURIComponent(String(track.id))}`;
+        const img = document.createElement('img');
+        img.className = 'work-cover';
+        img.src = track.cover || 'assets/work-01.png';
+        img.alt = `${track.title} サムネイル`;
+        img.width = 600;
+        img.height = 338;
+        const badge = document.createElement('span');
+        badge.className = 'yt-thumb-play';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.textContent = '▶ YouTube';
+        thumbLink.append(img, badge);
+        media.appendChild(thumbLink);
+      }
+
+      const cat = document.createElement('span');
+      cat.className = 'work-cat';
+      cat.textContent = track.catalogId || '';
+      media.appendChild(cat);
+
+      const body = document.createElement('div');
+      body.className = 'work-body';
+
+      const tagsWrap = document.createElement('div');
+      tagsWrap.className = 'work-tags';
+      (track.tags || []).forEach((tagText, idx) => {
+        const tag = document.createElement('span');
+        tag.className = idx === 0 ? 'tag tag--orange' : 'tag';
+        tag.textContent = tagText;
+        tagsWrap.appendChild(tag);
+      });
+
+      const title = document.createElement('h3');
+      title.className = 'work-title';
+      title.textContent = track.title || '';
+
+      const desc = document.createElement('p');
+      desc.className = 'work-desc';
+      desc.textContent = track.description || '';
+
+      const link = document.createElement('a');
+      link.className = 'work-teaser-cta';
+      link.href = `works.html?track=${encodeURIComponent(String(track.id))}`;
+      link.textContent = '作品ページで見る →';
+
+      body.append(tagsWrap, title, desc, link);
+      card.append(media, body);
+      worksGrid.appendChild(card);
+    });
+  };
+
+  const loadWorks = async () => {
+    if (!worksGrid) return;
+    try {
+      const res = await fetch('data/tracks.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      renderWorks(Array.isArray(data) && data.length ? data : FALLBACK_TRACKS);
+    } catch {
+      renderWorks(FALLBACK_TRACKS);
+    }
+  };
+
+  loadWorks();
+
+  /* ------------------------------------------------------------------------
      6. FAQ Accordion
      ------------------------------------------------------------------------ */
   document.querySelectorAll('.faq-trigger').forEach((trigger) => {

@@ -131,7 +131,7 @@
               <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
                 <path d="M6.5 4.5v11l9-5.5-9-5.5z" />
               </svg>
-              試聴ページへ
+              作品・MVを見る
             </a>
           </div>
           <div class="hero-meta-row" aria-label="活動部門・制作分野">
@@ -424,7 +424,7 @@
             <div class="overview-row">
               <dt>公式発信・公開</dt>
               <dd>
-                YouTube・ニコニコ動画での楽曲／MV公開、公式Xでの最新情報発信、即売会イベント出展
+                YouTube・ニコニコ動画での楽曲／MV公開、公式X・Instagramでの最新情報発信、即売会イベント出展
               </dd>
             </div>
           </dl>
@@ -432,90 +432,33 @@
       </div>
     </section>
 
-    <!-- 4. Works Teaser -->
+    <!-- 4. Works Teaser (YouTube Embeds from data/tracks.json) -->
     <section class="section section--works section-anchor" id="works" aria-labelledby="works-title">
       <div class="container">
         <div class="section-head section-head--split">
           <div>
             <p class="section-eyebrow">WORKS</p>
             <h2 class="section-title" id="works-title">
-              制作楽曲・ディスコグラフィ
+              制作楽曲・MV
             </h2>
             <p class="section-lead">
-              SOUND・VISUAL・MOTION の3部門が手掛けた作品ラインナップです。各カードをクリックすると専用の楽曲再生ページへ移動します。
+              SOUND・VISUAL・MOTION の3部門が手掛けた作品ラインナップです。制作品は YouTube 埋め込みで統一しています。
             </p>
           </div>
           <a class="btn btn-primary" href="works.html">
-            専用プレイヤーで聴く →
+            YouTube視聴・作品一覧 →
           </a>
         </div>
 
-        <div class="works-grid">
-          <a class="work-card work-teaser-link" href="works.html?track=0">
-            <div class="work-cover-wrap">
-              <img class="work-cover" src="assets/work-01.png" alt="Resonance — Compilation Vol.05 ジャケットアートワーク"
-                width="600" height="600" />
-              <span class="work-cat">SL-005</span>
-            </div>
-            <div class="work-body">
-              <div class="work-tags">
-                <span class="tag">VOCALOID</span>
-                <span class="tag">Pops</span>
-              </div>
-              <h3 class="work-title">Resonance — Compilation Vol.05</h3>
-              <p class="work-desc">
-                VOCALOIDとポップスを中心に、楽曲制作からイラスト・MV制作まで学生メンバーが手掛けた作品イメージ。
-              </p>
-              <span class="work-teaser-cta">試聴ページで聴く →</span>
-            </div>
-          </a>
-
-          <a class="work-card work-teaser-link" href="works.html?track=1">
-            <div class="work-cover-wrap">
-              <img class="work-cover" src="assets/work-02.png" alt="Neon Horizon EP ジャケットアートワーク" width="600"
-                height="600" />
-              <span class="work-cat">SL-004</span>
-            </div>
-            <div class="work-body">
-              <div class="work-tags">
-                <span class="tag tag--cyan">Rock</span>
-                <span class="tag">Synth</span>
-              </div>
-              <h3 class="work-title">Neon Horizon EP</h3>
-              <p class="work-desc">
-                疾走感のあるアルペジオとロックなエネルギーが交差するサウンドイメージ。MV演出まで学生が一貫制作。
-              </p>
-              <span class="work-teaser-cta">試聴ページで聴く →</span>
-            </div>
-          </a>
-
-          <a class="work-card work-teaser-link" href="works.html?track=2">
-            <div class="work-cover-wrap">
-              <img class="work-cover" src="assets/work-03.png" alt="After Hours — Lo-Fi Sessions ジャケットアートワーク"
-                width="600" height="600" />
-              <span class="work-cat">SL-003</span>
-            </div>
-            <div class="work-body">
-              <div class="work-tags">
-                <span class="tag tag--orange">Pops</span>
-                <span class="tag">NFC Goods</span>
-              </div>
-              <h3 class="work-title">After Hours — Lo-Fi Sessions</h3>
-              <p class="work-desc">
-                NFCキーホルダーなど楽曲グッズとして手元に置いて聴きたくなる、あたたかなコード感のポップス。
-              </p>
-              <span class="work-teaser-cta">試聴ページで聴く →</span>
-            </div>
-          </a>
-        </div>
+        <div class="works-grid" id="works-grid" aria-live="polite"></div>
 
         <div class="works-channels" aria-label="公開楽曲チャンネル">
           <p class="works-channels-label">
-            実際の制作楽曲・MVは以下の公式チャンネルでも公開中！
+            実際の制作楽曲・MVは以下の公式チャンネルで公開中！
           </p>
           <div class="works-channels-actions">
-            class="btn btn-primary" href="works.html">
-            試聴プレイヤーを開く
+            <a class="btn btn-primary" href="works.html">
+              作品一覧を見る
             </a>
             <a class="btn btn-secondary" href="https://www.youtube.com/@SoundLabSUAC" target="_blank"
               rel="noopener noreferrer">
@@ -617,7 +560,7 @@
             <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
               <div class="faq-panel-inner">
                 <p>
-                  年間を通していつでも歓迎しています。2年生以上の方や、MV制作・イラスト・グッズデザインで関わってみたい方も大歓迎です。下のフォームまたは公式X（@suac_sound_lab）のDMから気軽にご連絡ください。
+                  年間を通していつでも歓迎しています。2年生以上の方や、MV制作・イラスト・グッズデザインで関わってみたい方も大歓迎です。下のフォームまたは公式X・Instagram（@suac_sound_lab）のDMから気軽にご連絡ください。
                 </p>
               </div>
             </div>
@@ -688,6 +631,22 @@
                     </svg>
                     <span class="sns-link-text">
                       <span class="sns-name">X (旧Twitter)</span>
+                      <span class="sns-handle">@suac_sound_lab</span>
+                    </span>
+                  </span>
+                  <span class="sns-ext" aria-hidden="true">↗</span>
+                </a>
+                <a class="sns-link" href="https://www.instagram.com/suac_sound_lab/" target="_blank"
+                  rel="noopener noreferrer" aria-label="Sound Lab. 公式Instagramを開く">
+                  <span class="sns-link-main">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span class="sns-link-text">
+                      <span class="sns-name">Instagram</span>
                       <span class="sns-handle">@suac_sound_lab</span>
                     </span>
                   </span>
@@ -830,6 +789,8 @@
         <div class="footer-sns" aria-label="公式SNSリンク">
           <a href="https://x.com/suac_sound_lab?s=11" target="_blank" rel="noopener noreferrer"
             aria-label="X (旧Twitter)">X</a>
+          <a href="https://www.instagram.com/suac_sound_lab/" target="_blank" rel="noopener noreferrer"
+            aria-label="Instagram">Instagram</a>
           <a href="https://www.youtube.com/@SoundLabSUAC" target="_blank" rel="noopener noreferrer"
             aria-label="YouTube">YouTube</a>
           <a href="https://www.nicovideo.jp/user/146138713" target="_blank" rel="noopener noreferrer"
